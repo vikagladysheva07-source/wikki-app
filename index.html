@@ -3613,6 +3613,10 @@ body:has(.hrp) .nav .pfab{display:none!important}
 .ins-s b{display:block;font-size:14.5px;font-weight:600}.ins-s div>span{font-size:12.5px;color:#8E8A98;line-height:1.4;display:block}
 .ins-sh{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;vertical-align:-7px;background:rgba(255,255,255,.1)}.ins-sh svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ins-note{margin:12px 0 14px;padding:12px 14px;border-radius:16px;font-size:12px;line-height:1.45;color:#B9B4C4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}.ins-note b{color:#fff}
+.ins-os{display:flex;gap:6px;margin:0 0 12px}
+.ins .btn.pr.w{margin-top:14px}
+.ins-os button{flex:1;padding:9px 0;border-radius:12px;font-size:13.5px;font-weight:500;color:#8E8A98;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ins-os button.on{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
 /* диаграммы в разумном размере на планшете и узком окне (560–1023) */
 @media(min-width:560px) and (max-width:1023px){
  .gx{max-width:480px;margin-left:auto;margin-right:auto}
@@ -5351,7 +5355,10 @@ tourShow(){const i=this._tour,S=this.TOUR[i];if(!S)return;if(S.wait&&!S.wait(thi
     <b>${S.t}</b><p>${typeof S.d==='function'?S.d(this):S.d}</p>
     <div class="tr-ft"><span>${this.TCH[S.ch]} · ${S.ch+1} ${en?'of':'из'} ${this.TCH.length}</span>${S.fin?`<button class="fin" onclick="APP.tourEnd(1)">${en?'Done':'Готово'}</button>`:S.next?`<span class="tr-bt"><button onclick="APP.tourEnd()">${en?'Skip':'Пропустить'}</button><button class="fin" onclick="APP.tourGo(${i}+1)">${en?'Next':'Дальше'}</button></span>`:`<button onclick="APP.tourEnd()">${en?'Skip':'Пропустить'}</button>`}</div></div>`;this.tr(o);
   if(!this._tsc){this._tsc=1;const f=()=>{if(this._tour==null)return;cancelAnimationFrame(this._tRaf);this._tRaf=requestAnimationFrame(()=>{const t=$('tour');if(t&&t.style.display!=='none')this.tourShow()})};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);window.visualViewport&&visualViewport.addEventListener('resize',f)}},
-tourEnd(fin){this._tour=null;clearTimeout(this._tRt);const o=$('tour');o&&o.remove();this.S.pref=this.S.pref||{};if(this.S.pref.tour!=='done'){this.S.pref.tour='done';this.save()}if(fin)this.toast(this.lang()==='en'?'You are in the system':'Ты в системе')},
+tourEnd(fin){this._tour=null;this.insHint();clearTimeout(this._tRt);const o=$('tour');o&&o.remove();this.S.pref=this.S.pref||{};if(this.S.pref.tour!=='done'){this.S.pref.tour='done';this.save()}if(fin)this.toast(this.lang()==='en'?'You are in the system':'Ты в системе')},
+insHint(){try{if(localStorage.getItem('tw-insh')||this.isStandalone()||!matchMedia('(pointer:coarse)').matches||innerWidth>820)return}catch(e){return}
+  clearTimeout(this._insT);this._insT=setTimeout(()=>{if(this._tour!=null||$('modal').classList.contains('on')||this._fcmOn){this._insT=setTimeout(()=>this.insHint(),4000);return}
+    try{localStorage.setItem('tw-insh','1')}catch(e){}this.installSheet(1);this.track('install_hint',null,'ever')},1600)},
 tourRestart(){this.S.pref=this.S.pref||{};this.S.pref.tour=0;this.close();this._tour=null;this.go('home');setTimeout(()=>this.tourGo(0),300)},
 initSwipe(){const app=$('app');let el=null,sx=0,sy=0,dx=0,on=false,b0=0;
   app.addEventListener('touchstart',e=>{if(e.target.closest('.swt'))return;const r=e.target.closest('[data-sw]');if(this._swOpen&&this._swOpen!==r)this.swClose();el=null;b0=0;if(!r||e.target.closest('input,textarea,select,.kgrip'))return;el=r;if(r===this._swOpen)b0=-this.SWW;const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=b0;on=false},{passive:true});
@@ -5468,12 +5475,13 @@ vMore(){const pd0=this.paid(),P=this.S.profile||{},D=this.rpgData?this.rpgData()
    
   </div>
   <div class="pf-b"><div class="pf-g pf-g0">${row('gear','Настройки','',"APP.go('me')")}${row('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>','Видение','',"APP._ct='vision';APP.go('profile')")}${row('users','Позвать партнёра','',"APP.ptCreate()")}${row('<path d="M7 5l12 7-12 7z"/>','Знакомство с VOLYO','',"APP.tourRestart()")}</div></div></div></div>`},
-installSheet(){const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-  if(standalone){this.toast('Приложение уже установлено');return}
+installSheet(auto,os){const ua=navigator.userAgent||'',ios0=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(standalone){if(!auto)this.toast('Приложение уже установлено');return}
+  const ios=os?os==='ios':ios0;
   const safari=ios&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
   const shi='<span class="ins-sh"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg></span>';
   const steps=ios?[['Открой VOLYO в Safari',safari?'Ты уже в нём, всё хорошо.':'Сейчас ты не в Safari. Скопируй адрес и открой его в Safari: из других браузеров на iPhone установка не работает.'],['Нажми «Поделиться» '+shi,'Кнопка внизу экрана Safari: квадрат со стрелкой вверх.'],['Выбери «На экран Домой»','Пролистай список вниз, найди этот пункт и нажми «Добавить».']]:[['Открой меню браузера','Три точки в правом верхнем углу Chrome.'],['Выбери «Установить приложение»','Или «Добавить на главный экран».'],['Подтверди','Иконка появится среди приложений.']];
-  this.open(`<div class="ins"><h3>Установи VOLYO${ios?' на iPhone':''}</h3><div class="ins-t">Тогда приложение откроется с иконки на экране, без адресной строки, как обычное.</div>${steps.map((s,i)=>`<div class="ins-s"><span class="ins-n">${i+1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}<div class="ins-note"><b>Про виджеты.</b> Apple не разрешает виджеты для приложений, добавленных с сайта. Они возможны только в приложении из App Store.</div><button class="btn pr w" onclick="APP.close()">Понятно</button></div>`)},
+  this.open(`<div class="ins"><h3>Установи VOLYO на телефон</h3><div class="ins-os"><button class="${ios?'on':''}" onclick="APP.installSheet(0,'ios')">iPhone</button><button class="${ios?'':'on'}" onclick="APP.installSheet(0,'and')">Android</button></div><div class="ins-t">Тогда приложение откроется с иконки на экране, без адресной строки, как обычное.</div>${steps.map((s,i)=>`<div class="ins-s"><span class="ins-n">${i+1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}${ios?`<div class="ins-note"><b>Про виджеты.</b> Apple не разрешает виджеты для приложений, добавленных с сайта. Они возможны только в приложении из App Store.</div>`:''}<button class="btn pr w" onclick="APP.close()">Понятно</button></div>`)},
 /* темы оформления: перекрашиваем фирменный фиолетовый в цвет темы */
 THM:{},
 thConv(r,g,b){const T=this.THM[(this.S.pref||{}).theme];if(!T)return null;const k=r+','+g+','+b,C=this._thc||(this._thc={});if(k in C)return C[k];
@@ -8841,7 +8849,7 @@ lang(){return ((this.S.pref||{}).lang)||'ru'},
 syncLang(){try{if(!this.user||!this.sb)return;const l=this.lang();if((this.user.user_metadata||{}).lang===l)return;this.sb.auth.updateUser({data:{lang:l}}).then(r=>{if(r&&r.data&&r.data.user)this.user=r.data.user}).catch(()=>{})}catch(e){}},
 tt(m){if(this.lang()!=='en'||!m||!/[А-ЯЁа-яё]/.test(m))return m;const e=document.createElement('div');e.textContent=m;this.tr(e);return e.textContent},
 async setLang(l,q){this.S.pref=this.S.pref||{};this.S.pref.lang=l;document.documentElement.lang=l;this.save();this.syncLang();if(l==='en')await this.loadDict();this.render();if(!q)this.toast(l==='en'?'Language: English':'Язык: русский')},
-async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=269');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
+async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=271');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
 /* перевод отрендеренного текста: ищем русские фрагменты и подставляем словарь */
 tr(root){if(this.lang()!=='en'||!root)return;if(!this._dict){document.body.classList.add('dw');if(!this._dwp){this._dwp=1;this.loadDict().then(()=>{document.body.classList.remove('dw');this.render()})}return}const D=this._dict;
   const look=k=>{if(!k)return null;if(D[k]!==undefined)return D[k];const m=k.match(/^(.*?)([.:,!?…»)]+)$/);if(m&&m[1]){const b=look(m[1]);if(b!=null)return b+m[2]}
