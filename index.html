@@ -4595,7 +4595,12 @@ S:null,tab:'home',sub:null,day:today(),wk:null,
 sb:null,user:null,cloud:'off',
 
 fresh(){return {v:2,profile:{name:''},sprint:{title:'12 недель',start:nextMonday(),weeks:12,threshold:85,vision:'',partner:''},goals:[],tactics:[],habits:[],log:{},hlog:{},lt:{},weeks:{},deals:[],del:[],archive:[],skip:{},checkin:{},pref:{group:'tod'},tasks:[],t:0}},
-norm(s){const f=this.fresh();for(const k in f)if(s[k]==null)s[k]=f[k];(s.habits||[]).forEach(h=>{if(h&&h.kind==='scale')h.kind='check'});if(!s.pref.d0){const ds=[...Object.keys(s.hlog||{}),...Object.keys(s.log||{}),...Object.keys(s.checkin||{}),...(s.habits||[]).map(h=>h.created).filter(Boolean),...(s.tasks||[]).map(x=>x.date).filter(Boolean)].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort();s.pref.d0=ds[0]&&ds[0]<today()?ds[0]:today()}const HL=s.hlog||{};(s.habits||[]).forEach(h=>{for(const d in HL){const v=HL[d]&&HL[d][h.id];if(v&&(!h.created||d<h.created))h.created=d}});const AM={travel:'fun',comm:'rel'};(s.goals||[]).forEach(g=>{if(AM[g.area])g.area=AM[g.area]});(s.archive||[]).forEach(x=>(x.goals||[]).forEach(g=>{if(AM[g.area])g.area=AM[g.area]}));return s},
+/* Безопасность (29.11): идентификаторы из чужих данных (синхронизация, файл копии) подставляются в обработчики нажатий. Пропускаем только буквы, цифры, _ . : - */
+safeIds(o,dep){if(!o||typeof o!=='object'||(dep|0)>12)return o;const ok=/^[A-Za-z0-9_.:-]{0,64}$/;
+  for(const k of Object.keys(o)){const v=o[k];if(typeof v==='string'&&(k==='id'||/(Id|_id|^hid|^tid|^gid|^pid)$/.test(k))&&!ok.test(v))o[k]=v.replace(/[^A-Za-z0-9_.:-]/g,'').slice(0,64)||'x'+uid();
+    else if(Array.isArray(v)&&/(ids|Ids)$/.test(k))o[k]=v.map(x=>typeof x==='string'&&!ok.test(x)?x.replace(/[^A-Za-z0-9_.:-]/g,'').slice(0,64)||'x':x);
+    else if(v&&typeof v==='object')this.safeIds(v,(dep|0)+1)}return o},
+norm(s){this.safeIds(s);const f=this.fresh();for(const k in f)if(s[k]==null)s[k]=f[k];(s.habits||[]).forEach(h=>{if(h&&h.kind==='scale')h.kind='check'});if(!s.pref.d0){const ds=[...Object.keys(s.hlog||{}),...Object.keys(s.log||{}),...Object.keys(s.checkin||{}),...(s.habits||[]).map(h=>h.created).filter(Boolean),...(s.tasks||[]).map(x=>x.date).filter(Boolean)].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort();s.pref.d0=ds[0]&&ds[0]<today()?ds[0]:today()}const HL=s.hlog||{};(s.habits||[]).forEach(h=>{for(const d in HL){const v=HL[d]&&HL[d][h.id];if(v&&(!h.created||d<h.created))h.created=d}});const AM={travel:'fun',comm:'rel'};(s.goals||[]).forEach(g=>{if(AM[g.area])g.area=AM[g.area]});(s.archive||[]).forEach(x=>(x.goals||[]).forEach(g=>{if(AM[g.area])g.area=AM[g.area]}));return s},
 load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.sprint)return this.norm(s)}catch(e){}return this.fresh()},
 save(){this._tix=Object.fromEntries(this.S.tactics.map(t=>[t.id,t]));this.S.t=Date.now();this.trackMarks();try{localStorage.setItem(KEY,JSON.stringify(this.S))}catch(e){}
   if(this.user){clearTimeout(this._pt);this._pt=setTimeout(()=>this.push(),1200)}},
@@ -4608,8 +4613,7 @@ init(){
   let firstRun=false;try{firstRun=!localStorage.getItem(KEY)}catch(e){}
   this.S=this.load();
   {const ql=new URLSearchParams(location.search).get('lang');this.S.pref=this.S.pref||{};if(ql==='en'||ql==='ru'){this.S.pref.lang=ql;history.replaceState(null,'',location.pathname+location.hash)}else if(firstRun&&!this.S.pref.lang){const L=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();if(!/^(ru|uk|be|kk|ky|tg|uz|az|hy|ka|tt|ba|ce|cv)/.test(L))this.S.pref.lang='en'}}
-  const h=new URLSearchParams(location.hash.slice(1)),tp=h.get('tpl');
-  if(tp){history.replaceState(null,'',location.pathname);this.applyTpl(tp)}
+  if(/[#&]tpl=/.test(location.hash))history.replaceState(null,'',location.pathname);
   this.day=this.clampDay(today());
   try{this.tab=sessionStorage.getItem('tw-tab')||'home'}catch(e){}
   const qpt=new URLSearchParams(location.search).get('pt');if(qpt){try{sessionStorage.setItem('tw-pt',qpt)}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}try{this._ptc=sessionStorage.getItem('tw-pt')||null}catch(e){}const qt=new URLSearchParams(location.search).get('tab');if(qt){this.tab=this.normTab(qt==='wk'?'progress':qt);if(qt==='wk')setTimeout(()=>this.wkCard(),1800);history.replaceState(null,'',location.pathname+location.hash)}
@@ -4620,7 +4624,6 @@ init(){
   this.initAuth();
   this.initMobile();this.initSwipe();
   setTimeout(()=>this.track('open',{pwa:this.isStandalone(),tab:this.tab},'day'),2500);
-  window.addEventListener('hashchange',()=>{const t=new URLSearchParams(location.hash.slice(1)).get('tpl');if(t){history.replaceState(null,'',location.pathname);this.applyTpl(t)}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){this.track('open',{pwa:this.isStandalone()},'day');if(this.user)this.pull();if(this.tm)this.tmTick()}});
 },
 TOD:{m:'Утро',d:'День',e:'Вечер','':'В любое время'},
@@ -8498,7 +8501,6 @@ vMe(){
     tog(ic('ban','#C4A4FF'),'Код-пароль',!!pr.pin,pr.pin?"APP.pinOff()":"APP.pinSet()",pr.pin?'Приложение спрашивает код при открытии':'Закрыть приложение 4-значным кодом'),
     row(ic('book','#7C5CE6'),'Выгрузить данные','JSON',"APP.exportData()"),
     `<label class="srow" style="cursor:pointer">${ic('book','#4C1AC0')}<div class="sp"><div>Загрузить данные</div></div>${I.r}<input type="file" accept=".json" style="display:none" onchange="APP.importData(this)"></label>`,
-    row(ic('target','#C4A4FF'),'Ссылка-шаблон','',"APP.tplLink().then(l=>APP.copy(l))",'Передать цели и тактики другому человеку'),
     row(ic('list','#9B6FE8'),'Прошлые программы',String((S.archive||[]).length),(S.archive||[]).length?"APP.historySheet()":null)]);
   pages.help=()=>sec('Поддержка',[
     row(ic('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg>','#C4A4FF'),'Пройти знакомство снова','',"APP.tourRestart()",'3 минуты, на настоящих действиях'),
@@ -8950,7 +8952,10 @@ myScores(){const out={};const m0=this.monday(today());if(!this.S.goals.length){f
   return out},
 async grpRpc(fn,args){const{data,error}=await this.sb.rpc(fn,args||{});if(error)throw error;return data},
 grpErr(e){const m=String(e&&e.message||e);return /not_found/.test(m)?'Группы с таким кодом нет':/full/.test(m)?'В группе уже 12 человек':/limit/.test(m)?'Можно создать не больше 5 групп':/auth|JWT/.test(m)?'Нужно войти в аккаунт':'Ошибка: '+m.slice(0,60)},
-async grpLoad(){if(!this.user||!this.sb)return;try{this.groups=await this.grpRpc('tw_my_groups')||[];for(const g of this.groups)this.boards[g.code]=await this.grpRpc('tw_group_board',{p_code:g.code});if(['week','home'].includes(this.tab)&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))this.render()}catch(e){}},
+/* Безопасность (29.11): данные других участников группы чужие. Оставляем только числа в оценках, имя строкой, id в формате uuid */
+cleanBoard(b){if(!b||typeof b!=='object')return{members:[]};const num=v=>{const n=Number(v);return isFinite(n)?n:null},UU=/^[0-9a-f-]{36}$/i;
+  b.members=(Array.isArray(b.members)?b.members:[]).filter(m=>m&&UU.test(String(m.id||''))).map(m=>{const sc={};const S=m.scores&&typeof m.scores==='object'?m.scores:{};for(const k of Object.keys(S).slice(0,10)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!S[k]||typeof S[k]!=='object')continue;const o={};for(const f of Object.keys(S[k]).slice(0,12))if(/^[a-z]{1,8}$/.test(f)){const n=num(S[k][f]);if(n!=null)o[f]=n}sc[k]=o}return{id:String(m.id),name:String(m.name||'').slice(0,40),scores:sc,updated_at:m.updated_at}});return b},
+async grpLoad(){if(!this.user||!this.sb)return;try{this.groups=await this.grpRpc('tw_my_groups')||[];this.groups=(Array.isArray(this.groups)?this.groups:[]).filter(g=>g&&/^[A-Za-z0-9]{4,12}$/.test(String(g.code||'')));for(const g of this.groups)this.boards[g.code]=this.cleanBoard(await this.grpRpc('tw_group_board',{p_code:g.code}));if(['week','home'].includes(this.tab)&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))this.render()}catch(e){}},
 async grpPush(){if(!this.user||!this.sb||!this.groups.length)return;const sc=this.myScores();for(const g of this.groups){try{await this.grpRpc('tw_group_score',{p_code:g.code,p_me:this.S.profile.name||'',p_scores:sc})}catch(e){}}},
 async grpCreate(){if(!this.paid())return this.paySheet('groups');const n=($('grN')||{}).value||'';if(!n.trim())return this.toast('Назови группу');
   try{const code=await this.grpRpc('tw_group_create',{p_name:n.trim(),p_me:this.S.profile.name||''});await this.grpLoad();await this.grpPush();await this.grpLoad();this.toast('Группа создана: '+code)}catch(e){this.toast(this.grpErr(e))}},
@@ -9015,25 +9020,7 @@ merge(a,b){
   return m;
 },
 
-/* ---------- шаблон по ссылке ---------- */
-async b64e(o){const raw=new TextEncoder().encode(JSON.stringify(o,(k,v)=>v===''||v===0&&k!=='start'&&k!=='cur'?undefined:v));
-  const buf=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
-  let b='';buf.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
-async b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const bin=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-  return JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())},
-async tplLink(){const S=this.S;const tpl={sprint:{title:S.sprint.title,start:S.sprint.start,weeks:S.sprint.weeks,days:S.sprint.days,program:S.sprint.program,mode:S.sprint.mode,threshold:S.sprint.threshold},
-  goals:S.goals.map(g=>Object.assign({},g,{metrics:(g.metrics||[]).map(m=>Object.assign({},m,{cur:m.start}))})),tactics:S.tactics,
-  habits:S.habits.filter(h=>!h.archived).map(h=>({id:h.id,title:h.title,days:h.days,when:h.when,tod:h.tod})),weeks:{}};
-  for(const w in S.weeks)if(S.weeks[w].focus)tpl.weeks[w]={focus:S.weeks[w].focus};
-  return location.origin+location.pathname+'#tpl='+await this.b64e(tpl)},
-async applyTpl(s){let t;try{t=await this.b64d(s)}catch(e){return this.toast('Ссылка-шаблон повреждена')}
-  if(!t||!t.goals)return;
-  if(this.S.goals.length&&!confirm('Заменить текущие цели и тактики целями из ссылки?'))return;
-  Object.assign(this.S.sprint,t.sprint||{});this.S.goals=t.goals;this.S.tactics=t.tactics||[];
-  this.S.tactics.forEach(x=>{['target','per','from'].forEach(k=>{if(x[k]==null)x[k]=1});if(x.days==null)x.days=7;['to','total'].forEach(k=>{if(x[k]==null)x[k]=0});['unit','deadline','when','ifthen','min'].forEach(k=>{if(x[k]==null)x[k]=''});if(x.active==null)x.active=true});
-  this.S.goals.forEach(g=>{g.woop=g.woop||{};g.metrics=(g.metrics||[]).map(m=>Object.assign({start:0,target:0,cur:0,unit:'',auto:''},m))});
-  const have=new Set(this.S.habits.flatMap(h=>[h.title,h.lib]));(t.habits||[]).forEach(h=>{if(!have.has(h.title))this.S.habits.push(H(h.title,{id:h.id||'h'+uid(),days:h.days||[0,1,2,3,4,5,6],when:h.when||'',tod:h.tod||''}))});
-  this.S.weeks=Object.assign({},t.weeks||{},this.S.weeks);this.day=this.clampDay(today());this.save();this.tab='home';this.render();this.toast('Шаблон установлен')}
+
 };
 (()=>{const _c=window.confirm.bind(window),_p=window.prompt.bind(window);window.confirm=m=>_c(APP.tt(m));window.prompt=(m,d)=>_p(APP.tt(m),d)})();
 APP.init();
