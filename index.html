@@ -116,6 +116,41 @@ html body .fc-top .fct .fct-ar i{font-style:normal;font-size:12px;font-weight:60
 .fcm-ac .fg2{border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 22px rgba(0,0,0,.4)}
 .fcm-ac .fp{border:0;color:#0a0a10;background:linear-gradient(180deg,#fff,#d9d9e6);box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.45)}
 .fcm-lg{margin-top:10px;display:flex;justify-content:center}
+.fcm.rf.on{background:rgba(8,7,14,.4);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.fcm.rf .fg{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.fcm.rf .fg::before,.fcm.rf .fg::after{display:none}
+.rf-st{display:flex;align-items:center;justify-content:center}.rf-st .rf-g{width:72%;height:auto}
+.rf-wh{font:500 12.5px Manrope,sans-serif;color:#8F8FA3;margin:-4px 0 4px;text-align:center}
+.rfg-c .rf-g{width:52px;height:52px}.rfg-c:not(.on) .rf-g{opacity:.45}
+.fcm.rf .fcm-ac button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.9);box-shadow:none;font-weight:500}
+.fcm.rf .fcm-ac .fp{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.16);color:#fff}
+.rec{margin:10px 0 0;padding:13px 16px 12px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09)}
+.rec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rec-h span{font:600 13px Manrope,sans-serif;color:rgba(255,255,255,.86)}
+.rec-h b{font:600 20px Manrope,sans-serif;color:#fff;letter-spacing:-.01em}
+.rec-h b i{font:500 12px Manrope,sans-serif;font-style:normal;color:#8F8FA3}
+.rec-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:9px 0 8px;overflow:hidden}
+.rec-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,rgba(155,111,232,.55),rgba(196,164,255,.9))}
+.rec p{font:400 12.5px/1.4 Manrope,sans-serif;color:rgba(255,255,255,.58)}
+.rec.up{border-color:rgba(196,164,255,.22)}
+@media(min-width:1024px){html body #app .hd-rs .rec{display:flex;align-items:center;gap:20px;padding:12px 20px;margin-top:10px}html body #app .hd-rs .rec-h{gap:14px;justify-content:flex-start;flex:none}html body #app .hd-rs .rec-bar{flex:1;margin:0}html body #app .hd-rs .rec p{flex:none;white-space:nowrap}}
+.rf-au{position:absolute;left:50%;top:50%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(196,164,255,.22),rgba(155,111,232,.06) 55%,transparent 70%);animation:rfAu 3.2s ease-in-out infinite}
+@keyframes rfAu{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+.rf-sp{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(196,164,255,.7);opacity:0;animation:rfSp 2.6s ease-in-out infinite}
+.rf-sp:nth-of-type(1){left:18%;top:26%;animation-delay:.2s}.rf-sp:nth-of-type(2){left:78%;top:20%;animation-delay:.9s}.rf-sp:nth-of-type(3){left:86%;top:62%;animation-delay:1.5s}.rf-sp:nth-of-type(4){left:12%;top:70%;animation-delay:.6s}.rf-sp:nth-of-type(5){left:50%;top:8%;animation-delay:1.9s}.rf-sp:nth-of-type(6){left:62%;top:88%;animation-delay:1.2s}.rf-sp:nth-of-type(7){left:30%;top:90%;animation-delay:2.2s}
+@keyframes rfSp{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1)}}
+.rc-st{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rc-n{position:relative;font:300 96px/1 Manrope,sans-serif;letter-spacing:-.04em;color:#fff}
+.rc-l{position:relative;font:500 13px Manrope,sans-serif;color:#8F8FA3;margin-top:8px}
+.rfg{margin-top:12px;padding:16px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09)}
+.rfg-l{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.rfg-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.rfg-c img{width:42px;height:42px;object-fit:contain;opacity:.35}
+.rfg-c.on img{opacity:1;filter:drop-shadow(0 0 10px rgba(196,164,255,.45))}
+.rfg-c b{font:500 12px Manrope,sans-serif;color:rgba(255,255,255,.4)}
+.rfg-c.on b{color:rgba(255,255,255,.88)}
+.rfg-c em{position:absolute;top:7px;right:9px;font:600 10.5px Manrope,sans-serif;font-style:normal;color:#C4A4FF}
+.rfg-p{font:400 12px/1.4 Manrope,sans-serif;color:rgba(255,255,255,.5);margin-top:10px}
 .fcm-lg img{width:72px;height:auto}
 .wkc-hd{width:100%;max-width:340px;display:flex;justify-content:space-between;font:600 10.5px Manrope,sans-serif;letter-spacing:.2em;color:#8F8FA3;text-transform:uppercase}
 .wkc-st{width:min(230px,26vh,64vw)}
@@ -4868,7 +4903,7 @@ cabFacets(){const SK=this.skillsData(),D=this.rpgData(),w7=D.pts7||{},pct=D.nxt>
   const R=D.R||[1,'E','Новичок'];
   const F57=this.fc57();
     const top=`<div class="fc-top">${this.pvSmoke()}<div class="fc-tt"><span class="fc-n57">${F57.n}<i>/57</i></span><b class="fc-rk">${this.fcRank(F57.n)}</b><em>${this.FCR[this.fcRankI(F57.n)][2]}</em></div>${this.pvGem(this.fcSt())}${this.fcRankBar(F57.n)}${this.fcThen(F57.n)}</div>
-    <div class="fc-map"><div class="fc-mh"><b>Карта огранки</b><em>Вид сверху и снизу</em></div>${this.fcGrid()}<button class="fc-help" onclick="APP.skHelp()">Как растёт огранка</button></div>`;
+    <div class="fc-map"><div class="fc-mh"><b>Карта огранки</b><em>Вид сверху и снизу</em></div>${this.fcGrid()}<button class="fc-help" onclick="APP.skHelp()">Как растёт огранка</button></div>${this.rfGrid()}`;
   const cards=SK.map(s=>{const F=this.FAC[s.k]||['','',''],w=w7[s.k]||0,np=this.PLV.find(l=>s.L<l),pn=np?this.PERK[s.k][this.PLV.indexOf(np)]:'';
     return `<div class="fc-c"><div class="fc-h"><span class="fc-i">${hIco('sd-'+s.k)}</span><span class="fc-n"><b>${s.n}</b><em>${F[0]}</em></span><span class="fc-l"><b>${F57.L.filter(f=>f.k===s.k&&f.on).length}</b><em>из ${F57.L.filter(f=>f.k===s.k).length}</em></span></div>
      <div class="fc-bar"><i style="width:${Math.round(F57.L.filter(f=>f.k===s.k&&f.on).length/F57.L.filter(f=>f.k===s.k).length*100)}%"></i></div>
@@ -5666,12 +5701,11 @@ skWeak(){const SK=this.skillsData().filter(x=>x.k!=='dis'),w=SK.slice().sort((a,
     const tot=nx?nx[0]-cur[0]:1,p0=nx?Math.round(Math.max(0,(rank?0:n0-cur[0]))/tot*100):100,p1=nx?Math.round((n-cur[0])/tot*100):100,left=nx?nx[0]-n:0;
     const line=nx?`Ещё ${left} ${this.pl(left,'грань','грани','граней')} до «${nx[1]}»`:'Все 57 граней';
     const G='<svg viewBox="0 0 16 16"><path d="M2.5 6 5 2.5h6L13.5 6 8 13.5Z" fill="rgba(255,255,255,.88)"/><path d="M2.5 6h11M5 2.5 8 6l3-3.5M8 6v7.5" stroke="rgba(120,80,200,.7)" stroke-width=".7" fill="none"/></svg>';
-    const el=document.createElement('div');el.className='fcm';el.id='fcm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+    const el=document.createElement('div');el.className='fcm rf';el.id='fcm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
     el.innerHTML=`<div class="fcm-in"><div class="fcm-st">${this.fcmRing(n0,n)}<img class="fcm-gm" src="gem-lit.webp" alt="" draggable="false"><div class="fcm-bm"><i></i></div></div>
       <div class="fcm-c fg"><span class="fcm-t1">${G}${t1}</span><div class="fcm-t2">${esc(t2)}</div><div class="fcm-t3">${t3}</div></div>
       <div class="fcm-r fg"><div class="fcm-n"><span id="fcmN">${n0}</span><small>из 57</small></div><div class="fcm-k"><em>${esc(cur[1])}</em><div class="fcm-bar"><b id="fcmB" style="width:${p0}%"></b></div><p>${line}</p></div></div>
-      <div class="fcm-ac"><button class="fg2" onclick="APP.fcmShare()">Поделиться</button><button class="fp" onclick="APP.fcmClose()">Продолжить</button></div>
-      <div class="fcm-lg"><img src="logo-wm.png" alt="VOLYO"></div></div>`;
+      <div class="fcm-ac"><button class="fg2" onclick="APP.fcmShare()">Поделиться</button><button class="fp" onclick="APP.fcmClose()">Продолжить</button></div></div>`;
     this._fcmOn=true;document.body.appendChild(el);this.tr(el);this.track('facet_moment',{n,k,rank:rank?1:0},'day');
     const T=this._fcmT=[],at=(ms,f)=>T.push(setTimeout(f,ms)),q=s=>el.querySelector(s),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     const nw=[...el.querySelectorAll('.fk.nw')],cnt=()=>{const e=$('fcmN');if(!e)return;const t0=Date.now(),D=650;const st=()=>{const f=Math.min(1,(Date.now()-t0)/D);e.textContent=String(Math.round(n0+(n-n0)*f));if(f<1&&this._fcmOn)requestAnimationFrame(st)};st()};
@@ -5682,7 +5716,38 @@ skWeak(){const SK=this.skillsData().filter(x=>x.k!=='dis'),w=SK.slice().sort((a,
     at(1550,()=>q('.fcm-c').classList.add('sh'));
     at(2350,()=>{q('.fcm-r').classList.add('sh');cnt();const b=$('fcmB');if(b)b.style.width=p1+'%'});
     at(3150,()=>q('.fcm-ac').classList.add('sh'))},
-  fcmClose(){const el=$('fcm');(this._fcmT||[]).forEach(clearTimeout);if(!el){this._fcmOn=false;return}el.classList.remove('on');setTimeout(()=>{el.remove();this._fcmOn=false;if((this._fcmL||[]).length)this.fcmQueue([],0)},450)},
+  /* СВОЙ РЕКОРД И РЕДКИЕ ГРАНИ */
+  RARE:[['star','Звёздная','Свет, который приходит, когда идёшь без остановки','8 звёздных граней вокруг площадки','c',1,9],['moon','Лунная','Тихая работа, которую никто не видит, но она держит всё','Площадка, самая большая грань сверху','c',0,1],['dawn','Рассветная','Начало, которое задаёт тон всему дню','16 граней по краю короны','c',17,33],['deep','Глубинная','Сила, которая копится внутри и проявляется не сразу','8 главных граней павильона','p',33,41],['fire','Огненная','Момент, когда дело идёт легко и в полную силу','8 граней короны, ромбы','c',9,17],['ocean','Океанская','Спокойствие и движение вперёд одновременно','16 граней по краю павильона','p',41,57]],
+  rfGem(k,lit){const x=this.RARE.find(r=>r[0]===k);const m=Array.from({length:57},(_,i)=>!!lit&&i>=x[5]&&i<x[6]);return this.gem57(m).replace('viewBox="0 0 340 160"',`viewBox="${x[4]==='c'?'5':'175'} 0 160 160"`).replace('class="g57"','class="g57 rf-g"')},
+  wkMarks(m0){const td=today();let n=0;for(let i=0;i<7;i++){const d=add(m0,i);if(d>td)break;n+=this.dayAll(d).done}return n},
+  recBest(){const td=today();if(this._recB&&this._recB.d===td)return this._recB.b;let b=0;const m=this.monday(td);for(let i=1;i<=26;i++)b=Math.max(b,this.wkMarks(add(m,-7*i)));this._recB={d:td,b};return b},
+  recHome(){const b=this.recBest();if(b<5)return '';const c=this.wkMarks(this.monday(today())),beat=c>b,left=b-c+1,p=Math.min(100,Math.round(c/(b+1)*100));
+    return `<div class="rec${beat?' up':''}" data-ls="rec"><div class="rec-h"><span>${beat?'Новый рекорд недели':'Рекорд недели'}</span><b>${c}<i> ${beat?'было '+b:'из '+b}</i></b></div><div class="rec-bar"><i style="width:${beat?100:p}%"></i></div><p>${beat?'Эта неделя уже лучше всех прошлых. Каждая отметка теперь поднимает планку':left===1?'Ещё одна отметка, и это твоя лучшая неделя':`Ещё ${left} ${this.pl(left,'отметка','отметки','отметок')} до новой лучшей недели`}</p></div>`},
+  rwAct(){if(this._fcmOn||$('fcm')||this._lsK){clearTimeout(this._rwA);this._rwA=setTimeout(()=>this.rwAct(),2500);return}
+    const td=today(),S=this.S,R=S.rare=S.rare||{},done=this.dayAll(td).done,dm=(R.dm&&R.dm.d===td)?R.dm.n:0;if(done<=dm)return;R.dm={d:td,n:done};
+    const m0=this.monday(td),b=this.recBest(),c=this.wkMarks(m0);
+    if(b>=5&&c>b&&R.rw!==m0){R.rw=m0;this.save();this.track('record_week',{c,b},'day');return this.recShow(c,b)}
+    if(R.last===td){this.save();return}
+    const gap=R.last?Math.round((pd(td)-pd(R.last))/864e5):(R.first?Math.round((pd(td)-pd(R.first))/864e5):0);if(!R.first)R.first=td;
+    if(!(Math.random()<0.04||(gap>=10&&done>=3))){this.save();return}
+    const got=R.got=R.got||{},miss=this.RARE.filter(x=>!got[x[0]]),pool=miss.length?miss:this.RARE,x=pool[Math.floor(Math.random()*pool.length)];
+    got[x[0]]=(got[x[0]]||0)+1;R.last=td;this.save();this.track('rare_facet',{k:x[0]},'day');this.rfShow(x[0])},
+  rfShow(k){const x=this.RARE.find(r=>r[0]===k);if(!x)return;const got=(this.S.rare||{}).got||{},n=this.RARE.filter(r=>got[r[0]]).length,rep=(got[k]||1)>1;
+    this.mShow(`<div class="fcm-st rf-st">${this.rfGem(k,1)}</div><div class="rf-wh">${esc(x[3])}</div>
+      <div class="fcm-c fg"><span class="fcm-t1">Редкая грань</span><div class="fcm-t2">${esc(x[1])}</div><div class="fcm-t3"><span>${esc(x[2])}</span></div></div>
+      <div class="fcm-r fg"><div class="fcm-n"><span>${n}</span><small>из ${this.RARE.length}</small></div><div class="fcm-k"><em>Коллекция редких граней</em><div class="fcm-bar"><b style="width:${Math.round(n/this.RARE.length*100)}%"></b></div><p>${rep?'Эта грань уже была. Теперь она сияет ярче':'Выпадают изредка и только за настоящие отметки'}</p></div></div>
+      <div class="fcm-ac"><button class="fg2" onclick="APP.fcmClose();APP.go('me')">Коллекция</button><button class="fp" onclick="APP.fcmClose()">Продолжить</button></div>`)},
+  recShow(c,b){this.mShow(`<div class="fcm-st rc-st"><div class="rc-n">${c}</div><div class="rc-l">${this.pl(c,'отметка','отметки','отметок')} за неделю</div></div>
+      <div class="fcm-c fg"><span class="fcm-t1">Свой рекорд</span><div class="fcm-t2">Лучшая неделя</div><div class="fcm-t3"><span>Прошлый рекорд был ${b}. Самое честное соревнование — с собственным прошлым результатом</span></div></div>
+      <div class="fcm-ac"><button class="fg2" onclick="APP.fcmClose();APP.wkCard()">Итоги недели</button><button class="fp" onclick="APP.fcmClose()">Продолжить</button></div>`)},
+  mShow(h){if(this._fcmOn)return;const el=document.createElement('div');el.className='fcm rf';el.id='fcm';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+    el.innerHTML=`<div class="fcm-in">${h}</div>`;this._fcmOn=true;document.body.appendChild(el);try{this.tr(el)}catch(e){}
+    const T=this._fcmT=[];requestAnimationFrame(()=>el.classList.add('on'));this.sfx();this.buzz&&this.buzz([10,60,18]);
+    T.push(setTimeout(()=>{const b=el.querySelector('.fcm-bm');b&&b.classList.add('go')},500));
+    [['.fcm-c',700],['.fcm-r',950],['.fcm-ac',1200]].forEach(([q,ms])=>T.push(setTimeout(()=>{const e=el.querySelector(q);e&&e.classList.add('sh')},ms)))},
+  rfGrid(){const got=(this.S.rare||{}).got||{},n=this.RARE.filter(r=>got[r[0]]).length;
+    return `<div class="rfg"><div class="fc-mh"><b>Редкие грани</b><em>${n} из ${this.RARE.length}</em></div><div class="rfg-l">${this.RARE.map(r=>`<div class="rfg-c${got[r[0]]?' on':''}">${this.rfGem(r[0],!!got[r[0]])}<b>${got[r[0]]?esc(r[1]):'Скрыта'}</b>${got[r[0]]>1?`<em>×${got[r[0]]}</em>`:''}</div>`).join('')}</div><p class="rfg-p">Выпадают случайно за настоящие отметки, не чаще раза в день</p></div>`},
+fcmClose(){const el=$('fcm');(this._fcmT||[]).forEach(clearTimeout);if(!el){this._fcmOn=false;return}el.classList.remove('on');setTimeout(()=>{el.remove();this._fcmOn=false;if((this._fcmL||[]).length)this.fcmQueue([],0)},450)},
   fcmShare(){this.fcmClose();setTimeout(()=>this.shareStudio('hero'),500)},
   /* ИТОГИ НЕДЕЛИ */
   wkData(){const td=today(),S=this.S;let m0=this.monday(td);if(add(m0,6)!==td)m0=add(m0,-7);const m6=add(m0,6),days=[],hb=[],fb=[];let marked=0,tasks=0,planned=0,hy=0,ha=0,fMin=0,best=null;
@@ -7964,7 +8029,7 @@ lsSeen(k){return !!(((this.S.pref||{}).ls||{})[k])},
 lsAuto(){if(this._lsK||this.tab!=='home'||this._tour!=null||this._fcmOn||$('modal').classList.contains('on'))return;
   if(((this.S.pref||{}).lsDay)===today())return;let el=null,kk=null;for(const k in this.LS){if(this.lsSeen(k))continue;const e=this.lsEl(k);if(e){el=e;kk=k;break}}if(!el)return;
   this._lsK=kk;this.track('lesson_seen',{k:this._lsK},'ever');el.scrollIntoView({block:'start',behavior:'smooth'});clearTimeout(this._lsTm);this._lsTm=setTimeout(()=>this.lsShow(),450)},
-lsShow(){const k=this._lsK,L=this.LS[k],el=k&&this.lsEl(k);if(!L||!el||!el.offsetParent)return this.lsHide();
+lsShow(){if(this._fcmOn||document.getElementById('fcm')){this.lsHide();return}const k=this._lsK,L=this.LS[k],el=k&&this.lsEl(k);if(!L||!el||!el.offsetParent)return this.lsHide();
   let o=$('lsov');if(!o){o=document.createElement('div');o.id='lsov';document.body.appendChild(o);const f=()=>{if(this._lsK){cancelAnimationFrame(this._lsRaf);this._lsRaf=requestAnimationFrame(()=>this.lsShow())}};addEventListener('scroll',f,{passive:true});addEventListener('resize',f)}
   const W=innerWidth,H=(window.visualViewport||{}).height||innerHeight,tw=Math.min(360,W-32),tl=Math.round((W-tw)/2),TH=((o.querySelector('.tr-tip')||{}).offsetHeight)||420;
   const a=el.getBoundingClientRect(),r={l:a.left,t:Math.max(8,a.top),r:a.right,b:Math.min(a.bottom,H-TH-28)},rad=parseFloat(getComputedStyle(el).borderRadius)||20;
@@ -8022,7 +8087,7 @@ homeDesk(o){const td=today(),S=this.S,W7=['Пн','Вт','Ср','Чт','Пт','С
   const jr=`<div class="hd-c"><div class="hd-h"><b>Дневник</b><span onclick="APP._jd=today();APP.go('journal')" style="cursor:pointer">Все записи</span></div>${ents.length?ents.map(e=>`<div class="hd-jr" onclick="APP._jd='${e.d}';APP.go('journal')"><span class="hd-jd">${fd(e.d)}</span><div><b>${e.t}</b><span>${esc(e.x.length>90?e.x.slice(0,90)+'…':e.x)}</span></div></div>`).join(''):`<button class="hd-add" onclick="APP._jd=today();APP.go('journal')">+ Записать день</button>`}</div>`;
   const rad=this.pcRadar();
   const msgC=this.msgCard();
-  return {desk:`<div class="hd-r1 hd-rs">${this.homeRings(o)}</div><div class="hd-cols"><div class="hd-cl">${this.homeNext()}${foc}${hab}</div><div class="hd-cr"><div class="hm-duo hm-duo-d">${this.thHome()}${msgC}</div>${this.ftHome()}${this.cdChips?this.cdChips():''}${dyn}${rad?`<div class="hd-rd">${rad}</div>`:''}</div></div>${gs.length&&o.inS?`<div class="hd-g3 one">${goals}</div>`:''}`,a:`${this.homeRings(o)}${this.homeNext()}${this.cdChips?this.cdChips():''}`,b:`<div class="hm-duo">${this.thHome()}${msgC}</div>${this.ftHome()}${dyn}${hab}${goals}`}},
+  return {desk:`<div class="hd-r1 hd-rs">${this.homeRings(o)}${this.recHome()}</div><div class="hd-cols"><div class="hd-cl">${this.homeNext()}${foc}${hab}</div><div class="hd-cr"><div class="hm-duo hm-duo-d">${this.thHome()}${msgC}</div>${this.ftHome()}${this.cdChips?this.cdChips():''}${dyn}${rad?`<div class="hd-rd">${rad}</div>`:''}</div></div>${gs.length&&o.inS?`<div class="hd-g3 one">${goals}</div>`:''}`,a:`${this.homeRings(o)}${this.recHome()}${this.homeNext()}${this.cdChips?this.cdChips():''}`,b:`<div class="hm-duo">${this.thHome()}${msgC}</div>${this.ftHome()}${dyn}${hab}${goals}`}},
 dynHover(e,el){const v=JSON.parse(el.dataset.v),n=v.length;if(n<2)return;const r=el.getBoundingClientRect();let i=e?Math.round((e.clientX-r.left)/r.width*(n-1)):n-1;i=Math.max(0,Math.min(n-1,i));
   if(v[i]==null){let k=1;while(k<n&&v[i-k]==null&&v[i+k]==null)k++;i=v[i-k]!=null?i-k:i+k;if(v[i]==null)return}
   if(!e){i=n-1;while(i>0&&v[i]==null)i--}
@@ -8816,7 +8881,7 @@ src(){try{let v=localStorage.getItem('tw-src');if(v)return v;const q=new URLSear
   if(us)v=us+(um?'/'+um:'');else if(/Instagram/i.test(ua))v='instagram';else if(/FBAN|FBAV/i.test(ua))v='facebook';else if(/musical_ly|BytedanceWebview|TikTok/i.test(ua))v='tiktok';else if(/Telegram/i.test(ua))v='telegram';
   else{let h='';try{h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''}catch(e){}if(h&&h!==location.hostname)v=/instagram/.test(h)?'instagram':/t\.me|telegram/.test(h)?'telegram':/tiktok/.test(h)?'tiktok':/youtu/.test(h)?'youtube':h.slice(0,24);else v=this.isStandalone&&this.isStandalone()?'':'direct'}
   if(v)localStorage.setItem('tw-src',v);return v||''}catch(e){return ''}},
-track(ev,props,once){try{if(!this.sb||location.hostname==='localhost')return;const k='tw-ev-'+ev+(once==='day'?'-'+today():'');if(once){if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}
+track(ev,props,once){if(ev==='mark'||ev==='task_done'){clearTimeout(this._rwA);this._rwA=setTimeout(()=>{try{this.rwAct()}catch(e){}},1100)}try{if(!this.sb||location.hostname==='localhost')return;const k='tw-ev-'+ev+(once==='day'?'-'+today():'');if(once){if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}
   if(['open','signup','first_mark','buy_click'].includes(ev)){const sr=this.src();if(sr)props=Object.assign({},props||{},{src:sr})}
   this.sb.from('tw_events').insert({did:this.did(),uid:this.user?this.user.id:null,ev,props:props||{},d:today()}).then(()=>{},()=>{});if(window.posthog&&this._ph&&!/^tab_/.test(ev))posthog.capture(ev,props||{})}catch(e){}},
 trackMarks(){if(this._fmk)return;const S=this.S,has=o=>Object.values(o||{}).some(x=>x&&Object.keys(x).length);if(has(S.hlog)||has(S.log)){this._fmk=1;this.track('first_mark',null,'ever')}},
@@ -8874,7 +8939,7 @@ lang(){return ((this.S.pref||{}).lang)||'ru'},
 syncLang(){try{if(!this.user||!this.sb)return;const l=this.lang();if((this.user.user_metadata||{}).lang===l)return;this.sb.auth.updateUser({data:{lang:l}}).then(r=>{if(r&&r.data&&r.data.user)this.user=r.data.user}).catch(()=>{})}catch(e){}},
 tt(m){if(this.lang()!=='en'||!m||!/[А-ЯЁа-яё]/.test(m))return m;const e=document.createElement('div');e.textContent=m;this.tr(e);return e.textContent},
 async setLang(l,q){this.S.pref=this.S.pref||{};this.S.pref.lang=l;document.documentElement.lang=l;this.save();this.syncLang();if(l==='en')await this.loadDict();this.render();if(!q)this.toast(l==='en'?'Language: English':'Язык: русский')},
-async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=272');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
+async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=273');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
 /* перевод отрендеренного текста: ищем русские фрагменты и подставляем словарь */
 tr(root){if(this.lang()!=='en'||!root)return;if(!this._dict){document.body.classList.add('dw');if(!this._dwp){this._dwp=1;this.loadDict().then(()=>{document.body.classList.remove('dw');this.render()})}return}const D=this._dict;
   const look=k=>{if(!k)return null;if(D[k]!==undefined)return D[k];const m=k.match(/^(.*?)([.:,!?…»)]+)$/);if(m&&m[1]){const b=look(m[1]);if(b!=null)return b+m[2]}
