@@ -76,6 +76,9 @@ html body .fc-top .fct .fct-ar svg{width:20px;height:20px}
 html body .fc-top .fct .fct-ar i{font-style:normal;font-size:12px;font-weight:600;color:#F4F1EA}
 .fch{display:grid;gap:10px;margin-top:6px}.fch-s{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8E879E}
 .fch-st{font-size:16px;font-weight:600;color:#A49DB5}.fch-st.cut{color:#F4F1EA}.fch-w{font-size:14px;line-height:1.5;color:#B8B1C8}
+html body #app .rec{display:flex;align-items:center;gap:12px;padding:9px 14px;margin:10px 0 10px;border-radius:14px}html body #app .rec-l{flex:none;font:600 12.5px Manrope,sans-serif;color:rgba(255,255,255,.82)}html body #app .rec .rec-bar{flex:1;margin:0;height:3px}html body #app .rec-n{flex:none;font:600 15px Manrope,sans-serif;color:#fff}html body #app .rec-n i{font:500 11.5px Manrope,sans-serif;font-style:normal;color:#8F8FA3}
+html body #app .hr-l>.hr-s.hr-rec{border-top:0;padding-top:4px}@media(max-width:1023px){html body #app .hr-s.hr-rec{border-top:0!important;padding-top:6px!important}}
+html body #app .hd-r1 .hr-l:has(.hr-rec){grid-template-columns:repeat(5,minmax(0,1fr))}
 </style>
 <style id="fcm-css">
 .fg{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 46%,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -18px 28px rgba(0,0,0,.3),0 16px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -5724,8 +5727,10 @@ skWeak(){const SK=this.skillsData().filter(x=>x.k!=='dis'),w=SK.slice().sort((a,
   rfGem(k,lit){const x=this.RARE.find(r=>r[0]===k);const m=Array.from({length:57},(_,i)=>!!lit&&i>=x[5]&&i<x[6]);return this.gem57(m).replace('viewBox="0 0 340 160"',`viewBox="${x[4]==='c'?'5':'175'} 0 160 160"`).replace('class="g57"','class="g57 rf-g"')},
   wkMarks(m0){const td=today();let n=0;for(let i=0;i<7;i++){const d=add(m0,i);if(d>td)break;n+=this.dayAll(d).done}return n},
   recBest(){const td=today();if(this._recB&&this._recB.d===td)return this._recB.b;let b=0;const m=this.monday(td);for(let i=1;i<=26;i++)b=Math.max(b,this.wkMarks(add(m,-7*i)));this._recB={d:td,b};return b},
+  recLine(){const b=this.recBest();if(b<5)return '';const c=this.wkMarks(this.monday(today())),beat=c>b;
+    return `<div class="hr-s hr-rec${beat?' up':''}" data-ls="rec" title="${beat?'Эта неделя уже лучше всех прошлых':'Лучшая неделя за полгода: '+b+' отметок'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>${beat?'Новый рекорд недели':'Рекорд недели'} <b>${c}${beat?'':' из '+b}</b></div>`},
   recHome(){const b=this.recBest();if(b<5)return '';const c=this.wkMarks(this.monday(today())),beat=c>b,left=b-c+1,p=Math.min(100,Math.round(c/(b+1)*100));
-    return `<div class="rec${beat?' up':''}" data-ls="rec"><div class="rec-h"><span>${beat?'Новый рекорд недели':'Рекорд недели'}</span><b>${c}<i> ${beat?'было '+b:'из '+b}</i></b></div><div class="rec-bar"><i style="width:${beat?100:p}%"></i></div><p>${beat?'Эта неделя уже лучше всех прошлых. Каждая отметка теперь поднимает планку':left===1?'Ещё одна отметка, и это твоя лучшая неделя':`Ещё ${left} ${this.pl(left,'отметка','отметки','отметок')} до новой лучшей недели`}</p></div>`},
+    return `<div class="rec${beat?' up':''}" data-ls="rec" title="${beat?'Эта неделя уже лучше всех прошлых':`Ещё ${left} ${this.pl(left,'отметка','отметки','отметок')} до новой лучшей недели`}"><span class="rec-l">${beat?'Новый рекорд':'Рекорд недели'}</span><div class="rec-bar"><i style="width:${beat?100:p}%"></i></div><b class="rec-n">${c}<i> ${beat?'было '+b:'из '+b}</i></b></div>`},
   rwAct(){if(this._fcmOn||$('fcm')||this._lsK){clearTimeout(this._rwA);this._rwA=setTimeout(()=>this.rwAct(),2500);return}
     const td=today(),S=this.S,R=S.rare=S.rare||{},done=this.dayAll(td).done,dm=(R.dm&&R.dm.d===td)?R.dm.n:0;if(done<=dm)return;R.dm={d:td,n:done};
     const m0=this.monday(td),b=this.recBest(),c=this.wkMarks(m0);
@@ -7758,7 +7763,7 @@ homeRings(o){const td=today(),H=o.H||[],hD=H.filter(x=>this.hOn(x,td)).length;
    <button onclick="APP.navGo('plans')"><i style="background:#B796F5"></i>Задачи<b><span data-cu="${kD}" data-ck="rk" data-sfx="/${K.length}">${kD}/${K.length}</span></b></button>
    <button onclick="APP.go('tracker')"><i style="background:#9B6FE8"></i>Привычки<b><span data-cu="${hD}" data-ck="rh" data-sfx="/${H.length}">${hD}/${H.length}</span></b></button>
    <button onclick="APP.focusOpen()"><i style="background:#C4A4FF"></i>Фокус<b>${fmt(fm)}</b></button>
-   <div class="hr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>Серия <b>${stk} ${this.pl(stk,'день','дня','дней')}</b></div></div></div>`},
+   <div class="hr-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>Серия <b>${stk} ${this.pl(stk,'день','дня','дней')}</b></div>${this.recLine()}</div></div>`},
 homeNext(){const td=today(),now=new Date(),nm=pad(now.getHours())+':'+pad(now.getMinutes());
   const K=(this.S.tasks||[]).filter(x=>!x.drop&&!x.done&&x.date===td&&x.tm&&(x.tm2||x.tm)>=nm&&!(this.S.del||[]).includes(x.id)).sort((a,b)=>a.tm.localeCompare(b.tm));
   if(!K.length)return '';const x=K[0],[h,m]=x.tm.split(':').map(Number),dm=h*60+m-(now.getHours()*60+now.getMinutes());
@@ -8094,7 +8099,7 @@ homeDesk(o){const td=today(),S=this.S,W7=['Пн','Вт','Ср','Чт','Пт','С
   const jr=`<div class="hd-c"><div class="hd-h"><b>Дневник</b><span onclick="APP._jd=today();APP.go('journal')" style="cursor:pointer">Все записи</span></div>${ents.length?ents.map(e=>`<div class="hd-jr" onclick="APP._jd='${e.d}';APP.go('journal')"><span class="hd-jd">${fd(e.d)}</span><div><b>${e.t}</b><span>${esc(e.x.length>90?e.x.slice(0,90)+'…':e.x)}</span></div></div>`).join(''):`<button class="hd-add" onclick="APP._jd=today();APP.go('journal')">+ Записать день</button>`}</div>`;
   const rad=this.pcRadar();
   const msgC=this.msgCard();
-  return {desk:`<div class="hd-r1 hd-rs">${this.homeRings(o)}${this.recHome()}</div><div class="hd-cols"><div class="hd-cl">${this.homeNext()}${foc}${hab}</div><div class="hd-cr"><div class="hm-duo hm-duo-d">${this.thHome()}${msgC}</div>${this.ftHome()}${this.cdChips?this.cdChips():''}${dyn}${rad?`<div class="hd-rd">${rad}</div>`:''}</div></div>${gs.length&&o.inS?`<div class="hd-g3 one">${goals}</div>`:''}`,a:`${this.homeRings(o)}${this.recHome()}${this.homeNext()}${this.cdChips?this.cdChips():''}`,b:`<div class="hm-duo">${this.thHome()}${msgC}</div>${this.ftHome()}${dyn}${hab}${goals}`}},
+  return {desk:`<div class="hd-r1 hd-rs">${this.homeRings(o)}</div><div class="hd-cols"><div class="hd-cl">${this.homeNext()}${foc}${hab}</div><div class="hd-cr"><div class="hm-duo hm-duo-d">${this.thHome()}${msgC}</div>${this.ftHome()}${this.cdChips?this.cdChips():''}${dyn}${rad?`<div class="hd-rd">${rad}</div>`:''}</div></div>${gs.length&&o.inS?`<div class="hd-g3 one">${goals}</div>`:''}`,a:`${this.homeRings(o)}${this.homeNext()}${this.cdChips?this.cdChips():''}`,b:`<div class="hm-duo">${this.thHome()}${msgC}</div>${this.ftHome()}${dyn}${hab}${goals}`}},
 dynHover(e,el){const v=JSON.parse(el.dataset.v),n=v.length;if(n<2)return;const r=el.getBoundingClientRect();let i=e?Math.round((e.clientX-r.left)/r.width*(n-1)):n-1;i=Math.max(0,Math.min(n-1,i));
   if(v[i]==null){let k=1;while(k<n&&v[i-k]==null&&v[i+k]==null)k++;i=v[i-k]!=null?i-k:i+k;if(v[i]==null)return}
   if(!e){i=n-1;while(i>0&&v[i]==null)i--}
