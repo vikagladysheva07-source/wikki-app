@@ -3569,5 +3569,16 @@
  "срок прошёл": "deadline passed",
  "цель": "goal",
  "цели": "goals",
- "целей": "goals"
+ "целей": "goals",
+ "Напиши действие": "Write the action",
+ "Отдельной задачей на": "As a separate task for",
+ "Вернули твою программу с того места, где остановились": "Your program is back where you left off",
+ "Подзадача стала задачей: сегодня": "Subtask is now a task: today",
+ "Подзадача стала задачей: завтра": "Subtask is now a task: tomorrow",
+ "Отдельной задачей": "As a separate task",
+ "Вместе с задачей": "Together with the task",
+ "Задача с этой подзадачей переедет на": "The task with this subtask moves to",
+ "Подзадача станет задачей на": "The subtask becomes a task for",
+ "Подзадача перенесена вместе с задачей: сегодня": "Subtask moved with its task: today",
+ "Подзадача перенесена вместе с задачей: завтра": "Subtask moved with its task: tomorrow"
 }
