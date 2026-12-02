@@ -1,5 +1,5 @@
 // VOLYO · офлайн-кэш. Страница — мгновенно из кэша, свежая версия в фоне; остальное — кэш первым.
-const V='tw-v339';
+const V='tw-v340';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png','./ocean.jpg','./shark.svg','./favicon.png','./icon-192.png','./logo-volyo.png','./v-mark.png','./i18n-en.json?v=273'];
 /* картинки живут в отдельном кэше, который не стирается при обновлении версии: фото программ и целей видны без интернета */
 const MEDIA='tw-media-1';

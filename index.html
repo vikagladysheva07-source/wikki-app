@@ -196,6 +196,9 @@ html body #app .kmeta .km-r{display:inline-flex;align-items:center;gap:4px}
 #sheet .nt-pv em{flex:0 0 100%;font-style:normal;font-size:12px;color:#8F8FA3;padding-left:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sheet .nt-pv{color:#C9B8FF}#sheet .nt-pv svg{width:14px;height:14px;flex:none}
 html body #modal #sheet #ntPv,html body #modal #sheet > #ntPv{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;border-radius:0!important}
+/* светлее: меньше затемнения над океаном, карточки чуть светлее (включено классом lift) */
+html body.bgph.lift:after{background:linear-gradient(180deg,rgba(8,6,16,.42) 0%,rgba(8,6,16,.55) 35%,rgba(9,7,17,.76) 75%,#0c0a15 100%)!important}
+html body.lift #app .dsec-b .tk,html body.lift #app #wkAg .wag-c,html body.lift #app .wag-c,html body.lift #app .pm-l .plr,html body.lift #app .hx-row,html body.lift #app .spn-c{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.15),rgba(0,0,0,0) 50%),radial-gradient(80% 60% at 100% 0%,rgba(196,164,255,.07),rgba(0,0,0,0) 60%),linear-gradient(rgba(255,255,255,.085),rgba(255,255,255,.03) 60%,rgba(0,0,0,.1)),rgba(30,26,44,.34)!important;border-color:rgba(255,255,255,.13)!important}
 </style>
 <style id="fcm-css">
 .fg{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 46%,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -18px 28px rgba(0,0,0,.3),0 16px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -6833,7 +6836,7 @@ dash(html){const p=html.split('__S1__');if(p.length<2)return html;const head=p[0
   return `<div class="dhead">${head}</div><div class="dash"><div class="dtop">${top}</div><div class="dmain">${r2[0]}</div><div class="dbot">${r2[1]||''}</div></div>`},
 simple(){return !!((this.S.pref||{}).simple)},
 setSimple(v){this.S.pref=this.S.pref||{};this.S.pref.simple=!!v;this.save();if(v&&(this.tab==='habits'||this.tab==='goals'))this.tab='home';this.render()},
-render(){setTimeout(()=>{this.svgUniq();this.tourAuto();this.tourTick()},90);clearTimeout(this._lsA);this._lsA=setTimeout(()=>this.lsAuto(),1400);{const w=[...document.querySelectorAll('.hd-ht.hd-wide')].find(e=>e.offsetParent);this._hdsl=w?w.scrollLeft:null;requestAnimationFrame(()=>{this.hdSnap();this.lvAnim&&this.lvAnim();this.wkSwipe&&this.wkSwipe();this.wkSnap&&this.wkSnap()})}if(!this._ph)this.phInit();this.phUser();const _th=(this.S&&this.S.pref&&this.S.pref.theme)||'';if(this._tha!==_th){this._tha=_th;this.thApply()}
+render(){document.body.classList.toggle('lift',((this.S&&this.S.pref)||{}).bright!=='dark');setTimeout(()=>{this.svgUniq();this.tourAuto();this.tourTick()},90);clearTimeout(this._lsA);this._lsA=setTimeout(()=>this.lsAuto(),1400);{const w=[...document.querySelectorAll('.hd-ht.hd-wide')].find(e=>e.offsetParent);this._hdsl=w?w.scrollLeft:null;requestAnimationFrame(()=>{this.hdSnap();this.lvAnim&&this.lvAnim();this.wkSwipe&&this.wkSwipe();this.wkSnap&&this.wkSnap()})}if(!this._ph)this.phInit();this.phUser();const _th=(this.S&&this.S.pref&&this.S.pref.theme)||'';if(this._tha!==_th){this._tha=_th;this.thApply()}
   AREAS=this.areaList();
   this._tix=Object.fromEntries(this.S.tactics.map(t=>[t.id,t]));
   let body;
@@ -8784,7 +8787,7 @@ vMe(){
     row(ic('dumb','#9B6FE8'),'Режим',this.simple()?'Простой':'Полный',"APP.setSimple(!APP.simple())",this.simple()?'Сегодня, планы, привычки и настройки':'Все разделы'),
     tog(ic('heart','#C4A4FF'),'Вибрация при отметке',pr.haptics!==false,"APP.setPref('haptics',(APP.S.pref||{}).haptics===false)"),
       tog(ic('target','#C4A4FF'),'Звук огранки',pr.sound!==false,"APP.setPref('sound',(APP.S.pref||{}).sound===false)"),
-    row(ic('moon','#56566A'),'Тема','тёмная')]);
+    row(ic('moon','#9B6FE8'),'Яркость',((APP.S.pref||{}).bright==='dark')?'темнее':'светлее',"APP.setPref('bright',(APP.S.pref||{}).bright==='dark'?'light':'dark')",'Как светло выглядит фон и карточки')]);
   pages.data=()=>sec('Данные и приватность',[
     tog(ic('ban','#C4A4FF'),'Код-пароль',!!pr.pin,pr.pin?"APP.pinOff()":"APP.pinSet()",pr.pin?'Приложение спрашивает код при открытии':'Закрыть приложение 4-значным кодом'),
     row(ic('book','#7C5CE6'),'Выгрузить данные','JSON',"APP.exportData()"),

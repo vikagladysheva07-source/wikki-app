@@ -3499,5 +3499,9 @@
  "Задача на неделю без дня": "Task for the week, no set day",
  "Задача на месяц без дня": "Task for the month, no set day",
  "Задача на неделю": "Task for the week",
- "Задача на месяц": "Task for the month"
+ "Задача на месяц": "Task for the month",
+ "Яркость": "Brightness",
+ "темнее": "darker",
+ "светлее": "lighter",
+ "Как светло выглядит фон и карточки": "How light the background and cards look"
 }
