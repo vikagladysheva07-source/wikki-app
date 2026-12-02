@@ -3549,7 +3549,18 @@ body:has(.hrp) .nav .pfab{display:none!important}
  .hr-c{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02)),rgba(10,8,18,.3);border:1px solid rgba(255,255,255,.11);border-radius:24px;padding:20px;display:flex;align-items:center;gap:22px}
  .hr-r,.hr-svg{width:140px!important;height:140px!important}
 }
-@media(min-width:1024px){.qbar{display:none!important}}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){.qbar{display:none!important}}
+/* iPad и сенсорные широкие экраны: плашка быстрого ввода (03.12) */
+@media(min-width:1024px) and (hover:none),(min-width:1024px) and (pointer:coarse){
+html body .nav:has(.qbar){display:block!important;position:fixed;left:0;right:0;bottom:0;height:0;padding:0;margin:0;border:0;background:none;box-shadow:none;z-index:41}
+html body .nav:has(.qbar)>.in{display:none!important}
+html body .qbar{position:fixed;left:50%!important;right:auto!important;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom))!important;width:min(440px,calc(100vw - 48px))!important;z-index:41;display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border-radius:99px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),rgba(10,8,18,.40);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+html body .qbar-t{flex:1;min-width:0;display:block;text-align:left;font:inherit;font-size:14px;color:#8C8C93;background:none;border:0;padding:0 0 0 12px;height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .qbar-m,html body .qbar-p{width:38px!important;height:38px!important;min-height:0!important;padding:0!important;flex:none!important;border-radius:50%!important;display:grid!important;place-items:center;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:none!important;color:#B9B3C8!important}
+html body .qbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+body:has(.qbar) .wrap,body:has(.qbar) .dash,body:has(.qbar) .hmw{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+body:has(#modal.on) .qbar{display:none!important}
+}
 /* шторка быстрого ввода */
 .qa-w{display:grid;gap:12px;padding-bottom:6px}
 .qa-h{display:flex;align-items:center;gap:12px;min-height:56px}
@@ -4582,6 +4593,125 @@ html body .sheet .btn.del{color:#FFB4B4!important;border-color:rgba(255,120,120,
 html body #app .wag-t{display:flex;align-items:center;gap:4px}html body #app .dsec-b .tk,html body #app .wag-c,html body #app .pm-l .plr{-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}@media(max-width:1023px){html body #app #wkAg .wag-c{align-items:center}html body #app #wkAg .wag-t{align-self:center;margin-top:0}}html body #app .wag-s{width:12px;height:12px;color:#C4A4FF}
 html body #app .wag-k.kp3{border-color:rgb(237 230 255);background:rgb(237 230 255 / .12);box-shadow:0 0 8px rgb(201 184 255 / .4)}html body #app .wag-k.kp2{border-color:rgb(168 139 255);background:rgb(168 139 255 / .1)}html body #app .wag-k.kp1{border-color:rgb(107 79 216);background:rgb(107 79 216 / .12)}
 @media(min-width:1024px){html body #app #wkAg .wag-c{flex-wrap:wrap}html body #app #wkAg .wag-t{order:-1;flex:0 0 100%;margin:0 0 2px;font-size:11.5px}}
+
+/* ---------- вкладка «Цели» 02.12 ---------- */
+.yg-gl{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.13),rgba(0,0,0,0) 50%),radial-gradient(80% 60% at 100% 0%,rgba(196,164,255,.06),rgba(0,0,0,0) 60%),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.016) 60%,rgba(0,0,0,.18)),rgba(12,10,22,.45);border:1px solid rgba(255,255,255,.11);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.yg-yr{display:flex;align-items:center;gap:6px;margin:0 0 14px}
+.yg-yr button{font-size:13px;color:var(--mu,#A9A4B6);padding:7px 13px;border-radius:999px;border:1px solid transparent;background:none}
+.yg-yr button.on{color:#F4F1EC;border-color:rgba(196,164,255,.35);background:rgba(196,164,255,.08)}
+.yg-yr .sp{flex:1}
+html body #app .yg-yr .yg-add{color:#F4F1EC;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.yg-vis{display:flex;align-items:center;gap:12px;padding:13px 15px;margin-bottom:12px;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.yg-vis .t{flex:1;min-width:0}.yg-vis .t span{font-size:12px;color:#8F8FA3}
+.yg-vis p{font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 0}
+.yg-cv{width:16px;height:16px;color:#8F8FA3;flex:none}
+.yg-sum{display:grid;grid-template-columns:repeat(3,1fr);padding:13px 6px;margin-bottom:16px}
+.yg-sum div{text-align:center}.yg-sum div+div{border-left:1px solid rgba(255,255,255,.08)}
+.yg-sum b{display:block;font-size:20px;font-weight:700}.yg-sum span{font-size:11.5px;color:#8F8FA3}
+.yg-g{position:relative;overflow:hidden;padding:15px 16px 14px;margin-bottom:10px;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;display:block}
+.yg-g .ph{position:absolute;inset:0 0 0 42%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);opacity:.7}
+.yg-g>*:not(.ph){position:relative}
+.yg-sph{display:flex;align-items:center;gap:7px;font-size:12px;color:#A9A4B6}
+.yg-sph i{width:7px;height:7px;border-radius:50%;background:var(--c,#C4A4FF);box-shadow:0 0 8px var(--c,#C4A4FF)}
+.yg-g h3{font-size:17px;font-weight:700;margin:6px 0 12px;letter-spacing:-.01em;line-height:1.3}
+.yg-res{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:#A9A4B6;margin-bottom:7px}
+.yg-res b{color:#F4F1EC;font-size:13.5px;font-weight:600}
+.yg-res b{white-space:nowrap;flex:none}.yg-res span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yg-res em{margin-left:auto;font-style:normal;font-size:12px;color:#C4A4FF;white-space:nowrap}
+.yg-res em.lag{color:#B9AFCF}
+.yg-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.yg-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,rgba(155,111,232,.6),#C4A4FF)}
+.yg-st{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:#8F8FA3}
+.yg-st span{display:flex;align-items:center;gap:5px}.yg-st svg{width:13px;height:13px}
+.yg-prg{font-size:11.5px;color:#8F8FA3;margin-top:9px}.yg-prg b{color:#A9A4B6;font-weight:500}
+.yg-dn{display:flex;align-items:center;gap:10px;padding:14px 15px;font-size:14px;color:#A9A4B6;width:100%;margin-bottom:10px;color:#A9A4B6;font:inherit;cursor:pointer}
+.yg-dn .sp{flex:1;text-align:left}
+.yg-emp{padding:16px;margin-bottom:12px;font-size:13.5px;line-height:1.5;color:#A9A4B6}
+.yg-emp b{display:block;color:#F4F1EC;font-size:15px;margin-bottom:4px}
+.yg-ov{display:block;margin:6px auto 0;font-size:12.5px;color:#8F8FA3;background:none;border:0;padding:10px}
+.yg-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.yg-top button{display:flex;align-items:center;gap:4px;font-size:14px;color:#A9A4B6;background:none;border:0;padding:6px 2px;cursor:pointer}
+.yg-cov{position:relative;min-height:150px;border-radius:20px;overflow:hidden;margin-bottom:12px;border:1px solid rgba(255,255,255,.11);background:radial-gradient(120% 90% at 0% 0%,rgba(196,164,255,.18),rgba(0,0,0,0) 60%),rgba(12,10,22,.5)}
+.yg-cov .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.yg-cov:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,12,.1),rgba(7,6,12,.85))}
+.yg-cov .in{position:relative;z-index:1;padding:54px 16px 14px}
+.yg-cov h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:5px 0 4px;line-height:1.2}
+.yg-cov .meta{font-size:12.5px;color:#A9A4B6}
+.yg-cd{padding:15px 16px;margin-bottom:12px}
+.yg-cd .lb{font-size:12px;color:#8F8FA3}
+.yg-big{display:flex;align-items:center;gap:12px;margin:8px 0 10px}
+.yg-big b{font-size:36px;font-weight:700;letter-spacing:-.02em}.yg-big small{font-size:16px;color:#8F8FA3;font-weight:500}
+.yg-big .sp{flex:1}
+.yg-stp{display:flex;gap:6px}
+.yg-stp button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-size:18px;color:#A9A4B6;cursor:pointer}
+.yg-pace{font-size:12.5px;color:#C4A4FF;margin-top:10px}.yg-pace.lag{color:#B9AFCF}
+.yg-why p{font-size:14px;line-height:1.5;color:#DCD7E6;margin:6px 0 0;white-space:pre-wrap}
+.yg-why p.cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yg-why button{font-size:12.5px;color:#8F8FA3;background:none;border:0;padding:6px 0 0;cursor:pointer}
+.yg-ch{display:flex;gap:5px;margin:10px 0 12px;overflow-x:auto;scrollbar-width:none}
+.yg-ch button{flex:none;font-size:12px;color:#8F8FA3;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:none;cursor:pointer}
+.yg-ch button.on{color:#F4F1EC;border-color:rgba(196,164,255,.35);background:rgba(196,164,255,.08)}
+.yg-chart{height:86px;display:flex;align-items:flex-end;gap:3px}
+.yg-chart i{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#C4A4FF,rgba(155,111,232,.35));min-height:3px}
+.yg-chart i.z{background:rgba(255,255,255,.07)}
+.yg-ax{display:flex;justify-content:space-between;font-size:11px;color:#8F8FA3;margin-top:6px}
+.yg-k3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.yg-k3 div{text-align:center}.yg-k3 b{display:block;font-size:18px;font-weight:700}.yg-k3 span{font-size:11.5px;color:#8F8FA3}
+.yg-sh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}
+.yg-sh b{font-size:15px;font-weight:600}.yg-sh span{font-size:12.5px;color:#8F8FA3}
+.yg-it{display:flex;align-items:center;gap:13px;padding:14px;margin-bottom:8px}
+.yg-ck{width:24px;height:24px;border-radius:50%;border:1.6px solid rgba(255,255,255,.4);flex:none;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.yg-ck.on{border-color:#C4A4FF;background:rgba(196,164,255,.18)}
+.yg-ck svg{width:13px;height:13px;color:#E5DEF6}
+.yg-it .sp{flex:1;min-width:0;cursor:pointer}
+.yg-it .n{font-size:14px;font-weight:500;line-height:1.35}
+.yg-it .d{font-size:12px;color:#8F8FA3;margin-top:3px}
+.yg-it .r{font-size:12.5px;color:#A9A4B6;display:flex;align-items:center;gap:4px;flex:none}
+.yg-it .r svg{width:13px;height:13px;color:#C4A4FF}
+.yg-pr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.yg-ring{width:44px;height:44px;flex:none}
+.yg-adds{display:flex;gap:8px;margin-top:4px}
+.yg-adds button{flex:1;text-align:center;font-size:13px;color:#A9A4B6;padding:12px 0;border-radius:14px;border:1px dashed rgba(255,255,255,.16);background:none;cursor:pointer}
+.yg-hl{display:flex;align-items:center;gap:12px;width:100%;padding:13px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.yg-hl .sp{flex:1}
+
+/* карточки видения и целей v2 (02.12) */
+.yg-vis2{position:relative;overflow:hidden;display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;padding:18px 18px 16px;margin-bottom:12px}
+.yg-vis2:before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(155,111,232,.22),rgba(155,111,232,0) 65%);pointer-events:none}
+.yg-vis2:after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(229,222,246,.45),rgba(255,255,255,0))}
+.yg-vis2>*{position:relative}
+.yg-vh{display:flex;align-items:center;gap:8px;font-size:12px;color:#8F8FA3}
+.yg-vh .sp{flex:1}
+.yg-vq{font-size:18px;line-height:1.42;font-weight:500;letter-spacing:-.01em;color:#F4F1EC;margin:10px 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.yg-vq.em{color:#8F8FA3;font-weight:400;font-size:15px}
+.yg-vf{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#A9A4B6}
+.yg-vf .sp{flex:1}
+.yg-vf b{color:#F4F1EC;font-weight:600}
+.yg-dots{display:flex;gap:5px}
+.yg-dots i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.yg-th{display:flex}
+.yg-th img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(12,10,22,.9);margin-left:-9px}
+.yg-th img:first-child{margin-left:0}
+.yg-g2{position:relative;overflow:hidden;display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;padding:16px 16px 14px;margin-bottom:10px}
+.yg-g2:before{content:"";position:absolute;left:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c,#C4A4FF) 18%,transparent),transparent 65%);pointer-events:none}
+.yg-g2 .ph{position:absolute;inset:0 0 0 45%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);opacity:.55}
+.yg-g2>*:not(.ph){position:relative}
+.yg-gh{display:flex;align-items:center;gap:8px}
+.yg-gh .sp{flex:1}
+.yg-dl{font-size:11.5px;color:#A9A4B6;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);white-space:nowrap}
+.yg-g2 h3{font-size:17px;font-weight:700;margin:8px 0 12px;letter-spacing:-.01em;line-height:1.3}
+.yg-gb{display:flex;align-items:center;gap:14px}
+.yg-rg{position:relative;width:58px;height:58px;flex:none}
+.yg-rg svg{width:58px;height:58px;display:block}
+.yg-rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.yg-gi{flex:1;min-width:0}
+.yg-gn{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yg-gm{font-size:12px;color:#8F8FA3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yg-gp{display:flex;align-items:center;gap:6px;font-size:12px;color:#DCD7E6;margin-top:6px}
+.yg-gp i{width:6px;height:6px;border-radius:50%;background:#C4A4FF;box-shadow:0 0 6px #C4A4FF}
+.yg-gp.lag{color:#B9AFCF}.yg-gp.lag i{background:#8F8FA3;box-shadow:none}
+.yg-g2 .yg-st{margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07)}
+@media(min-width:1024px){.yg-wrap{max-width:720px}}
 </style>
 <link rel="preload" href="logo-volyo.png" as="image"><link rel="preload" href="ocean.jpg" as="image">
 </head>
@@ -5396,7 +5526,7 @@ kMenu(id,mv){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;const td
 kDelU(id,mode){const x=(this.S.tasks||[]).find(t=>t.id===id);if(x&&x.rep&&!x.done&&mode!==2)return this.kDelRep(id);this.close();this.snap();this.S.del=[...(this.S.del||[]),id];this.S.tasks=(this.S.tasks||[]).filter(t=>t.id!==id);this.save();this.render();this.toast(this.lang()==='en'?'Task deleted':'Задача удалена',true)},
 kOptRow(id,x,k){const open=this._kopt===k,en=this.lang()==='en';
   if(k==='pr'){const N=['Нет','Низкий','Средний','Высокий'],p=x.pr||0;return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','pr')"><span class="kopt-l">Приоритет</span><em>${p?`<i class="kpr-d" style="--c:${this.PRC[p]}"></i>`:''}${N[p]}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${[3,2,1,0].map(n=>`<button class="${p===n?'on':''}" onclick="APP._kopt=null;APP.kPr('${id}',${n})"><span>${n?`<i class="kpr-d" style="--c:${this.PRC[n]}"></i>`:''}${N[n]}</span>${p===n?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')}
-  if(k==='goal'){const G=this.S.goals||[],g=G.find(z=>z.id===x.goal);return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','goal')"><span class="kopt-l">Цель</span><em>${g?esc(g.title):'Нет'}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${[{id:'',title:'Нет'},...G].map(z=>`<button class="${(x.goal||'')===z.id?'on':''}" onclick="APP._kopt=null;APP.kGoal('${id}','${z.id}')"><span>${esc(z.title)}</span>${(x.goal||'')===z.id?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')}
+  if(k==='goal'){const G=[...(this.S.goals||[]),...(this.S.yg||[]).filter(z=>!z.done)],g=G.find(z=>z.id===x.goal);return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','goal')"><span class="kopt-l">Цель</span><em>${g?esc(g.title):'Нет'}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${[{id:'',title:'Нет'},...G].map(z=>`<button class="${(x.goal||'')===z.id?'on':''}" onclick="APP._kopt=null;APP.kGoal('${id}','${z.id}')"><span>${esc(z.title)}</span>${(x.goal||'')===z.id?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')}
   if(k==='rep'){const f=(x.rep&&x.rep.f)||'',L=[['','Нет'],['d','Каждый день'],['wd','По будням'],['w','По дням недели'],['m','Каждый месяц'],['y','Каждый год']],cur=x.rep?this.kRepTxt(x.rep):'Нет';
     return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','rep')"><span class="kopt-l">Повтор</span><em>${esc(cur.charAt(0).toUpperCase()+cur.slice(1))}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${L.map(([v,l])=>`<button class="${f===v?'on':''}" onclick="APP.kRep('${id}','${v}')"><span>${l}</span>${f===v?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')
       +(x.rep&&x.rep.f==='w'?`<div class="kopt-days">${[1,2,3,4,5,6,0].map(d=>`<button class="${(x.rep.days||[]).includes(d)?'on':''}" onclick="APP.kRepDay('${id}',${d})">${WD[d]}</button>`).join('')}</div>`:'')}
@@ -5435,7 +5565,7 @@ taskEditR(id){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;const s
   <div class="kopt te-cl">${sb.map(z=>`<div class="te-r ${z.d?'on':''}" data-sid="${z.id}">${this.kSubRow(id,z)}</div>`).join('')}
    <div class="te-r te-new"><span class="te-c"></span><input id="kSn" placeholder="Добавить подзадачу" autocomplete="off" enterkeyhint="next" onkeydown="if(event.key==='Enter'){event.preventDefault();APP.kSubAdd('${id}',this.value)}" onpaste="APP.subPaste(event,'k','${id}')"></div></div>
   <div class="te-lb">Детали</div>
-  <div class="kopt">${this.kOptRow(id,x,'pr')}${sp?'':this.kOptRow(id,x,'rep')}${this.S.goals.length?this.kOptRow(id,x,'goal'):''}${this.kOptRow(id,x,'area')}
+  <div class="kopt">${this.kOptRow(id,x,'pr')}${sp?'':this.kOptRow(id,x,'rep')}${(this.S.goals.length||(this.S.yg||[]).some(z=>!z.done)||x.goal)?this.kOptRow(id,x,'goal'):''}${this.kOptRow(id,x,'area')}
    <label class="kopt-r kw-tg"><span class="kopt-l">Теги</span><input id="kG" value="${esc((x.tags||[]).map(g=>'#'+g).join(' '))}" placeholder="#работа" oninput="APP.kAuto('${id}')"></label></div>
   <button class="te-del" onclick="APP.kDelU('${id}')">Удалить задачу</button>`);setTimeout(()=>document.querySelectorAll('.te-r textarea,#kT').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'}),40)},
 kWhenMode(id,k){this.kKeep(id);const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;this._kw=k;const td=today();
@@ -6857,13 +6987,14 @@ render(){document.body.classList.toggle('lift',((this.S&&this.S.pref)||{}).brigh
   else if(this.sub==='report')body=this.vReport();
   else if(this.sub==='wai')body=this.vWai();
   else if(this.sub==='deals')body=this.vDeals();
+  else if(this.sub==='yg')body=this.vYg();
   else if(['program','progress'].includes(this.normTab(this.tab))&&!this.paid()){this.tab=this.normTab(this.tab);body=this.vPaywall(this.tab)}
   else{this.tab=this.normTab(this.tab);body={profile:this.vProfile,home:this.vHome,plans:this.vPlans,more:this.vMore,program:this.vProgram,progress:this.vProgress,tracker:this.vTracker,journal:this.vJournal,me:this.vMe}[this.tab].call(this)}
   $('app').innerHTML=this.thx(this.top()+this.dash(body));if(this._ptc)this.ptAuto();this.tr($('app'));this.tagFx();this.popFx();this.fit($('app'));
   const simple=this.simple();
-  const tabs=simple?[['home','Сегодня',I.dash],['plans','Планы',I.plan],['tracker','Привычки',I.habit],['me','Настройки',I.gear]]:[['home','Сегодня',I.dash],['plans','Планы',I.plan],['program','Программа',I.goal],['progress','Прогресс',I.chart],['tracker','Привычки',I.habit],['journal','Дневник',I.diary],['me','Настройки',I.gear]];
-  const NI={home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg>',plans:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',journal:'<svg viewBox="0 0 24 24"><path d="M6.5 3.5h10a2 2 0 012 2v13a2 2 0 01-2 2h-10z"/><path d="M6.5 3.5v17M10.5 8h5M10.5 11.5h4"/></svg>',tracker:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg>',progress:'<svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',more:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>',me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>'};
-  const mtabs=simple?[['home','Сегодня'],['plans','Планы'],['tracker','Привычки'],['me','Настройки']]:[['home','Сегодня'],['plans','Планы'],['tracker','Привычки'],['progress','Прогресс'],['more','Профиль']],inMore=['more','profile','me'].includes(this.tab),fromHome=['journal','program'].includes(this.tab);
+  const tabs=simple?[['home','Сегодня',I.dash],['plans','Планы',I.plan],['tracker','Привычки',I.habit],['me','Настройки',I.gear]]:[['home','Сегодня',I.dash],['plans','Планы',I.plan],['program','Программа',I.goal],['progress','Цели',I.chart],['tracker','Привычки',I.habit],['journal','Дневник',I.diary],['me','Настройки',I.gear]];
+  const NI={home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg>',plans:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',journal:'<svg viewBox="0 0 24 24"><path d="M6.5 3.5h10a2 2 0 012 2v13a2 2 0 01-2 2h-10z"/><path d="M6.5 3.5v17M10.5 8h5M10.5 11.5h4"/></svg>',tracker:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg>',progress:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg>',more:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>',me:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>'};
+  const mtabs=simple?[['home','Сегодня'],['plans','Планы'],['tracker','Привычки'],['me','Настройки']]:[['home','Сегодня'],['plans','Планы'],['tracker','Привычки'],['progress','Цели'],['more','Профиль']],inMore=['more','profile','me'].includes(this.tab),fromHome=['journal','program'].includes(this.tab);
   this._pop=null;
   const canAdd=!this.sub&&['home','plans'].includes(this.tab);
   {const _nh=(canAdd?((this.tab==='home'||this.tab==='plans')?`<div class="qbar"><button class="qbar-t" onclick="APP.qaOpen()">${this.lang()==='en'?'Say or type your tasks':'Скажи или напиши задачи'}</button><button class="qbar-m" onclick="APP.qaOpen(1)" aria-label="Голосом">${this.QA_MIC}</button><button class="qbar-p" onclick="APP.qMenu()" aria-label="Добавить">${MI.plus}</button></div>`:`<button class="pfab" onclick="APP.qMenu()" aria-label="Добавить">${MI.plus}</button>`):'')+'<div class="in nv5">'+mtabs.map(([k,l])=>`<button class="${this.tab===k||(k==='more'&&inMore)||(k==='home'&&fromHome)||(simple&&k==='me'&&inMore)?'on':''}" onclick="APP.navGo('${k}')" aria-label="${l}">${NI[k]}</button>`).join('')+'</div>';if(this._navH!==_nh){$('nav').innerHTML=_nh;this._navH=_nh}}
@@ -8401,9 +8532,113 @@ vProgram(){const pv=this._pgv==='week'?'week':'goals';
   const seg=`<div class="pseg">${[['goals','Цели'],['week','Неделя']].map(([k,l])=>`<button class="${pv===k?'on':''}" onclick="APP._pgv='${k}';APP.render()">${l}</button>`).join('')}</div>`;
   const body=pv==='week'?this.stripV(this.vWeek()):this.stripV(this.vGoals());
   return `${this.bkHd('Программа')}${this.S.goals.length?seg:''}__S1____S2__${body}`},
-vProgress(){const pv=['balance','year'].includes(this._prv)?this._prv:'over';
-  const seg=`<div class="pseg pseg3">${[['over','Обзор'],['balance','Колесо'],['year','Год']].map(([k,l])=>`<button class="${pv===k?'on':''}" onclick="APP._prv='${k}';APP.render()">${l}</button>`).join('')}</div>`;
-  return `<div class="h1">Прогресс</div>${seg}__S1____S2__${pv==='year'?this.pvYear():pv==='balance'?this.pvBalance():this.pvOver()}`},
+vProgress(){const pv=['balance','year','over'].includes(this._prv)?this._prv:'goals';
+  const seg=`<div class="pseg pseg3">${[['goals','Цели'],['balance','Колесо'],['year','Год']].map(([k,l])=>`<button class="${pv===k?'on':''}" onclick="APP._prv='${k}';APP.render()">${l}</button>`).join('')}</div>`;
+  return `<div class="h1">Цели</div>${seg}__S1____S2__${pv==='year'?this.pvYear():pv==='balance'?this.pvBalance():pv==='over'?this.pvOver():this.vYgList()}`},
+/* ---------- цели года (02.12) ---------- */
+ygAll(){return (this.S.yg=this.S.yg||[])},
+ygGet(id){return this.ygAll().find(g=>g.id===id)},
+ygNum(v){return String(+(+v||0).toFixed(2)).replace('.',',')},
+ygProg(g){if(g.done)return 1;const m=g.m||{},st=+m.start||0,tg=+m.target||0;if(tg===st)return 0;return Math.max(0,Math.min(1,((+m.cur||0)-st)/(tg-st)))},
+ygDays(a,b){return Math.round((pd(b)-pd(a))/864e5)},
+ygPace(g){const m=g.m||{};if(g.done||!g.date||(+m.target||0)===(+m.start||0))return null;const c=g.c||(g.date.slice(0,4)+'-01-01'),T=this.ygDays(c,g.date);if(T<=0)return null;
+  const el=Math.max(0,this.ygDays(c,today())),exp=Math.min(1,el/T),act=this.ygProg(g);
+  if(act>=exp-.02)return {ok:1,exp,txt:'успеваешь'};const w=Math.max(1,Math.round((exp-act)*T/7));return {ok:0,exp,txt:w===1?'отстаёшь на неделю':'отстаёшь на '+w+' '+this.pl(w,'неделю','недели','недель')}},
+ygStats(id){const S=this.S,F=S.focus||{};let fm=0;for(const d in F){const g=(F[d]||{}).g;if(g&&g[id])fm+=+g[id]||0}
+  const ts=(S.tasks||[]).filter(x=>x.goal===id),dn=ts.filter(x=>x.done).length,hs=(S.habits||[]).filter(h=>!h.archived&&h.goal===id);let mk=0;
+  for(const d in S.hlog||{})hs.forEach(h=>{if(this.hOn(h,d))mk++});return {fm,dn,mk,ts,hs}},
+ygHrs(m){return m>=60?String(Math.round(m/6)/10).replace('.',',')+' ч':m+' мин'},
+ygStatLine(id,date){const x=this.ygStats(id),IC={fm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>',mk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>'};
+  const out=[];if(x.fm)out.push(`<span>${IC.fm}${this.ygHrs(x.fm)}</span>`);if(x.dn)out.push(`<span>${IC.dn}${x.dn} ${this.pl(x.dn,'дело','дела','дел')}</span>`);if(x.mk)out.push(`<span>${IC.mk}${x.mk} ${this.pl(x.mk,'отметка','отметки','отметок')}</span>`);
+  if(date)out.push(`<span>до ${fd(date)}${date.slice(0,4)!==today().slice(0,4)?' '+date.slice(0,4):''}</span>`);return out.length?`<div class="yg-st">${out.join('')}</div>`:''},
+ygRing(pr,exp,c){const r=24,C=2*Math.PI*r,d=Math.max(0,Math.min(1,pr/100))*C;let mk='';if(exp!=null){const a=(exp*360-90)*Math.PI/180;mk=`<circle cx="${29+r*Math.cos(a)}" cy="${29+r*Math.sin(a)}" r="2.6" fill="#F4F1EC" opacity=".85"/>`}
+  return `<span class="yg-rg"><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="${r}" stroke="rgba(255,255,255,.09)" stroke-width="4" fill="none"/><circle cx="29" cy="29" r="${r}" stroke="url(#ygGr)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="${d} ${C}" transform="rotate(-90 29 29)"/>${mk}<defs><linearGradient id="ygGr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5DEF6"/><stop offset="1" stop-color="#9B6FE8"/></linearGradient></defs></svg><b>${pr}%</b></span>`},
+ygLeft(date){if(!date)return '';const n=this.ygDays(today(),date);if(n<0)return 'срок прошёл';if(n<=120)return n+' '+this.pl(n,'день','дня','дней');return 'до '+fd(date)+(date.slice(0,4)!==today().slice(0,4)?' '+date.slice(0,4):'')},
+ygArea(k){const a=AREAS0.find(z=>z[0]===k)||AREAS.find(z=>z[0]===k);return a?a[1]:''},
+vYgList(){const S=this.S,cy=+today().slice(0,4),y=+(this._ygy||cy),Y=String(y),gs=this.ygAll().filter(g=>(g.y||(g.date||'').slice(0,4)||String(cy))===Y);
+  const act=gs.filter(g=>!g.done),dn=gs.filter(g=>g.done),P=this.prog(),inP=y===cy&&S.goals.length&&this.inPrg&&this.inPrg();
+  const pgs=inP?S.goals.filter(g=>!this.gDone(g)):[],all=[...act.map(g=>this.ygProg(g)),...pgs.map(g=>this.gProg(g))],avg=all.length?Math.round(all.reduce((a,b)=>a+b,0)/all.length*100):null;
+  const V=(S.vision||{}).text||'';
+  let h=`<div class="yg-wrap"><div class="yg-yr">${[cy-1,cy,cy+1].map(v=>`<button class="${v===y?'on':''}" onclick="APP._ygy=${v};APP.render()">${v}</button>`).join('')}<span class="sp"></span><button class="yg-add" onclick="APP.ygEdit(null)">+ Цель</button></div>`;
+  {const its=((S.vision||{}).items||[]).map(x=>this.visSrc(x.id)).filter(Boolean).slice(0,3),lead=[...act,...pgs];
+  h+=`<button class="yg-gl yg-vis2" onclick="APP._ct='vision';APP.go('profile')"><div class="yg-vh"><span>Видение на 3 года</span><span class="sp"></span><span>${cy+3}</span><svg class="yg-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+   <div class="yg-vq ${V?'':'em'}"${V?' data-nt':''}>${V?esc(V):'Опиши свою жизнь через 3 года'}</div>
+   <div class="yg-vf">${lead.length?`<span class="yg-dots">${lead.slice(0,6).map(g=>`<i style="--c:${g.color||'#C4A4FF'}"></i>`).join('')}</span><span>Ведут сюда</span><b>${lead.length} ${this.pl(lead.length,'цель','цели','целей')}</b>`:'<span>Цели года появятся здесь</span>'}<span class="sp"></span>${its.length?`<span class="yg-th">${its.map(u=>`<img src="${u}" alt="">`).join('')}</span>`:''}</div></button>`}
+  if(act.length+pgs.length+dn.length)h+=`<div class="yg-gl yg-sum"><div><b>${act.length+pgs.length}</b><span>в работе</span></div><div><b>${avg==null?'—':avg+'%'}</b><span>в среднем</span></div><div><b>${dn.length}</b><span>${this.pl(dn.length,'взята','взяты','взято')}</span></div></div>`;
+  if(!act.length&&!pgs.length)h+=`<div class="yg-gl yg-emp"><b>Цели ${y} года</b>Цель — результат с числом и сроком. Привяжи к ней задачи и привычки, и здесь будет видно, успеваешь ли ты</div>`;
+  act.forEach(g=>{const m=g.m||{},pr=Math.round(this.ygProg(g)*100),pc=this.ygPace(g),src=g.ph?this.visSrc(g.ph):'';const res=(+m.target||0)!==(+m.start||0)?`<b data-nt>${this.ygNum(m.cur)} → ${this.ygNum(m.target)}${m.u?' '+esc(m.u):''}</b>${m.n?`<span data-nt>${esc(m.n)}</span>`:''}`:`<b>${pr}%</b>к цели`;
+    const hasM=(+m.target||0)!==(+m.start||0),lf=this.ygLeft(g.date);
+    h+=`<button class="yg-gl yg-g2" style="--c:${g.color||'#C4A4FF'}" onclick="APP._yg='${g.id}';APP.openSub('yg')">${src?`<span class="ph" style="background-image:url('${src}')"></span>`:''}
+     <div class="yg-gh"><div class="yg-sph"><i></i>${esc(this.ygArea(g.area)||'Цель года')}</div><span class="sp"></span>${lf?`<span class="yg-dl">${lf}</span>`:''}</div><h3 data-nt>${esc(g.title)}</h3>
+     <div class="yg-gb">${this.ygRing(pr,pc?pc.exp:null)}<div class="yg-gi">${hasM?`<div class="yg-gn" data-nt>${this.ygNum(m.cur)} → ${this.ygNum(m.target)}${m.u?' '+esc(m.u):''}</div>${m.n?`<div class="yg-gm" data-nt>${esc(m.n)}</div>`:''}`:'<div class="yg-gn">Без числа</div>'}${pc?`<div class="yg-gp ${pc.ok?'':'lag'}"><i></i>${pc.txt}</div>`:''}</div></div>${this.ygStatLine(g.id,null)}</button>`});
+  pgs.forEach(g=>{const pr=Math.round(this.gProg(g)*100),m=(g.metrics||[])[0],sc=this.score(this.curWeek(),g.id);const res=m&&(+m.target||0)!==(+m.start||0)?`<b data-nt>${this.ygNum(this.metricVal(m))} → ${this.ygNum(m.target)}${m.unit?' '+esc(m.unit):''}</b><span data-nt>${esc(m.name||'')}</span>`:`<b>${pr}%</b>к цели`;
+    const lf=this.ygLeft(g.date);h+=`<button class="yg-gl yg-g2" style="--c:${g.color||'#9B6FE8'}" onclick="APP.go('program')"><div class="yg-gh"><div class="yg-sph"><i></i>${esc(this.ygArea(g.area)||'Программа')}</div><span class="sp"></span>${lf?`<span class="yg-dl">${lf}</span>`:''}</div><h3 data-nt>${esc(g.title)}</h3>
+     <div class="yg-gb">${this.ygRing(pr,null)}<div class="yg-gi">${m&&(+m.target||0)!==(+m.start||0)?`<div class="yg-gn" data-nt>${this.ygNum(this.metricVal(m))} → ${this.ygNum(m.target)}${m.unit?' '+esc(m.unit):''}</div><div class="yg-gm" data-nt>${esc(m.name||'')}</div>`:'<div class="yg-gn">Тактики недели</div>'}</div></div>${this.ygStatLine(g.id,null)}
+     <div class="yg-prg">Двигает программа <b>«${esc(P?P.name:(S.sprint.title||'Программа'))}»</b>${sc!=null?' · неделя '+sc+'%':''}</div></button>`});
+  if(dn.length){const o=this._ygdn;h+=`<button class="yg-gl yg-dn" onclick="APP._ygdn=!APP._ygdn;APP.render()"><svg class="yg-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${o?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg><span class="sp">Взятые цели</span><span>${dn.length}</span></button>`;
+    if(o)dn.forEach(g=>{h+=`<button class="yg-gl yg-g" style="--c:${g.color||'#C4A4FF'};opacity:.75" onclick="APP._yg='${g.id}';APP.openSub('yg')"><div class="yg-sph"><i></i>Взята</div><h3 data-nt style="margin-bottom:4px">${esc(g.title)}</h3></button>`})}
+  h+=`<button class="yg-ov" onclick="APP._prv='over';APP.render()">Обзор: постоянство, фокус, итоги</button></div>`;
+  return h},
+vYg(){if(!this.paid())return this.vPaywall('progress');const g=this.ygGet(this._yg);if(!g){this.sub=null;return this.vProgress()}
+  const m=g.m||{},hasM=(+m.target||0)!==(+m.start||0),pr=Math.round(this.ygProg(g)*100),pc=this.ygPace(g),src=g.ph?this.visSrc(g.ph):'',X=this.ygStats(g.id),td=today();
+  const left=g.date?this.ygDays(td,g.date):null,cv='<svg class="yg-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  let h=`<div class="yg-wrap"><div class="yg-top"><button onclick="APP.sub=null;APP.render();window.scrollTo(0,0)">${cv}Цели</button><button onclick="APP.ygEdit('${g.id}')">Изменить</button></div>`;
+  h+=`<div class="yg-cov">${src?`<span class="ph" style="background-image:url('${src}')"></span>`:''}<div class="in"><div class="yg-sph" style="--c:${g.color||'#C4A4FF'}"><i></i>${esc(this.ygArea(g.area)||'Цель года')}</div><h2 data-nt>${esc(g.title)}</h2>
+    <div class="meta">${g.done?'Взята':'В работе'}${g.date?' · до '+fd(g.date)+(g.date.slice(0,4)!==td.slice(0,4)?' '+g.date.slice(0,4):''):''}${left!=null&&left>0&&!g.done?' · '+left+' '+this.pl(left,'день','дня','дней'):''}</div></div></div>`;
+  if(hasM){const st=+m.start||0,tg=+m.target||0,rg=Math.abs(tg-st),step=rg>=50?Math.max(1,Math.round(rg/20)):(rg<=10&&(st%1||tg%1)?.5:1),cur=+m.cur||0;
+    let need='';if(!g.done&&g.date&&left>0){const rem=tg-cur;if((tg>st&&rem>0)||(tg<st&&rem<0)){const mo=Math.max(1,left/30.4),r=rem/mo;need=`<span> · нужно</span> <span data-nt>${r>0?'+':''}${this.ygNum(Math.round(r*10)/10)}${m.u?' '+esc(m.u):''}</span> <span>в месяц</span>`}}
+    h+=`<div class="yg-gl yg-cd"><div class="lb">Результат${m.n?` · <span data-nt>${esc(m.n)}</span>`:''}</div><div class="yg-big"><b>${this.ygNum(cur)}</b><small data-nt>/ ${this.ygNum(tg)}${m.u?' '+esc(m.u):''}</small><span class="sp"></span><div class="yg-stp"><button onclick="APP.ygStep('${g.id}',${-step})" aria-label="Меньше">−</button><button onclick="APP.ygStep('${g.id}',${step})" aria-label="Больше">+</button></div></div>
+     <div class="yg-bar"><i style="width:${pr}%"></i></div>${pc?`<div class="yg-pace ${pc.ok?'':'lag'}"><span>${pc.ok?'Успеваешь':pc.txt[0].toUpperCase()+pc.txt.slice(1)}</span>${pc.ok?need:''}</div>`:''}</div>`}
+  if(g.why){const op=this._ygw===g.id,lg=g.why.length>110;h+=`<div class="yg-gl yg-cd yg-why"><div class="lb">Зачем мне это</div><p data-nt class="${op||!lg?'':'cl'}">${esc(g.why)}</p>${lg?`<button onclick="APP._ygw=APP._ygw==='${g.id}'?null:'${g.id}';APP.render()">${op?'Свернуть':'Ещё'}</button>`:''}</div>`}
+  h+=this.ygChart(g.id);
+  const hab=X.hs;h+=`<div class="yg-sh"><b>Привычки цели</b><span>${hab.length||''}</span></div>`;
+  hab.forEach(x=>{const on=this.hOn(x,td),sn=this.softStreak(x).n;h+=`<div class="yg-gl yg-it"><button class="yg-ck ${on?'on':''}" onclick="APP.hToggle('${x.id}','${td}')" aria-label="Отметить">${on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L19 7"/></svg>':''}</button><div class="sp" onclick="APP.editH('${x.id}')"><div class="n" data-nt>${esc(x.title)}</div></div>${sn?`<div class="r"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>${sn}</div>`:''}</div>`});
+  const open=X.ts.filter(x=>!x.done).sort((a,b)=>(a.date||'').localeCompare(b.date||'')),done=X.ts.filter(x=>x.done);
+  h+=`<div class="yg-sh"><b>Задачи цели</b><span>${open.length||''}</span></div>`;
+  open.forEach(x=>{const dl=x.span?'до '+fd(x.due):x.date&&x.date!==SPAN_D?(x.date===td?'сегодня':fd(x.date)):'';h+=`<div class="yg-gl yg-it"><button class="yg-ck" onclick="APP.taskToggle('${x.id}')" aria-label="Выполнить"></button><div class="sp" onclick="APP.taskEdit('${x.id}')"><div class="n" data-nt>${esc(x.title)}</div>${dl?`<div class="d">${dl}</div>`:''}</div>${x.tm?`<div class="r">${esc(x.tm)}</div>`:''}</div>`});
+  h+=`<div class="yg-adds"><button onclick="APP.ygTask('${g.id}')">+ Задача к цели</button><button onclick="APP.ygHab('${g.id}')">+ Привычка к цели</button></div>`;
+  if(done.length){const o=this._ygdd;h+=`<button class="yg-gl yg-dn" style="margin-top:14px" onclick="APP._ygdd=!APP._ygdd;APP.render()"><svg class="yg-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${o?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg><span class="sp">Завершено</span><span>${done.length}</span></button>`;
+    if(o)done.slice().sort((a,b)=>String(b.done).localeCompare(String(a.done))).slice(0,40).forEach(x=>{h+=`<div class="yg-gl yg-it" style="opacity:.7"><button class="yg-ck on" onclick="APP.taskToggle('${x.id}')" aria-label="Вернуть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L19 7"/></svg></button><div class="sp"><div class="n" data-nt>${esc(x.title)}</div></div></div>`})}
+  return h+'</div>'},
+ygChart(id){const S=this.S,td=today(),pv=this._ygp||30,F=S.focus||{},hs=(S.habits||[]).filter(h=>!h.archived&&h.goal===id),ts=(S.tasks||[]).filter(x=>x.goal===id&&x.done);
+  const dd=x=>typeof x.done==='string'?x.done:(x.done?x.date:''),day=d=>{let v=0;ts.forEach(x=>{if(dd(x)===d)v++});hs.forEach(h=>{if(this.hOn(h,d))v++});const f=(F[d]||{}).g;if(f&&f[id])v+=(+f[id]||0)/30;return v};
+  const from=add(td,-(pv-1));let fm=0,dn=0,mk=0;for(let d=from;d<=td;d=add(d,1)){const f=(F[d]||{}).g;if(f&&f[id])fm+=+f[id]||0;ts.forEach(x=>{if(dd(x)===d)dn++});hs.forEach(h=>{if(this.hOn(h,d))mk++})}
+  const step=pv<=30?1:pv<=90?7:30,bars=[];for(let s0=from;s0<=td;s0=add(s0,step)){let v=0;for(let k=0;k<step;k++){const d=add(s0,k);if(d>td)break;v+=day(d)}bars.push(v)}
+  const mx=Math.max(1,...bars),mid=add(from,Math.floor(pv/2));
+  return `<div class="yg-gl yg-cd"><div class="lb">Активность по цели</div><div class="yg-ch">${[[7,'Неделя'],[14,'2 недели'],[30,'30 дней'],[90,'Квартал'],[365,'Год']].map(([k,l])=>`<button class="${pv===k?'on':''}" onclick="APP._ygp=${k};APP.render()">${l}</button>`).join('')}</div>
+   <div class="yg-chart">${bars.map(v=>`<i class="${v?'':'z'}" style="height:${v?Math.max(8,v/mx*100):6}%"></i>`).join('')}</div><div class="yg-ax"><span>${fd(from)}</span><span>${fd(mid)}</span><span>${fd(td)}</span></div>
+   <div class="yg-k3"><div><b>${this.ygHrs(fm)}</b><span>фокуса</span></div><div><b>${dn}</b><span>${this.pl(dn,'дело','дела','дел')}</span></div><div><b>${mk}</b><span>${this.pl(mk,'отметка','отметки','отметок')}</span></div></div></div>`},
+ygStep(id,d){const g=this.ygGet(id);if(!g||!g.m)return;g.m.cur=Math.round(((+g.m.cur||0)+d)*100)/100;g.upd=Date.now();this.save();this.buzz(6);this.render()},
+ygTask(gid){this.ask('Задача к цели','',v=>{v=(v||'').trim();if(!v)return;const P=this.parseTask(v,today()),o={id:'k'+uid(),title:P.title||v,date:P.date||today(),tm:P.tm||'',done:'',goal:gid,t:Date.now()};if(P.pr)o.pr=P.pr;
+  this.S.tasks=this.S.tasks||[];this.S.tasks.push(o);this.track('task_add',null,'day');this.save();this.render();this.toast('Задача добавлена к цели')})},
+ygHab(gid){const hs=(this.S.habits||[]).filter(h=>!h.archived),ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L19 7"/></svg>';
+  this.open(`<div class="row"><div class="h2 sp">Привычки цели</div><button class="xcl" onclick="APP.close()" aria-label="Закрыть">${I.x}</button></div>
+  ${hs.length?hs.map(h=>`<button class="yg-hl" onclick="APP.ygHabT('${gid}','${h.id}')"><span class="yg-ck ${h.goal===gid?'on':''}">${h.goal===gid?ck:''}</span><span class="sp" data-nt>${esc(h.title)}</span></button>`).join(''):''}
+  <button class="btn w" style="margin-top:14px" onclick="APP.ygHabNew('${gid}')">${I.plus} Новая привычка</button>`)},
+ygHabT(gid,hid){const h=(this.S.habits||[]).find(x=>x.id===hid);if(!h)return;if(h.goal===gid)delete h.goal;else h.goal=gid;h.upd=Date.now();this.save();this.ygHab(gid);this.render()},
+ygHabNew(gid){this.close();this.ask('Новая привычка','',v=>{v=(v||'').trim();if(!v)return;if(!this.canAddH(1))return;const h=H(v);h.goal=gid;this.S.habits.push(h);this.save();this.render();this.toast('Привычка добавлена к цели')})},
+ygEdit(id){const cy=String(this._ygy||today().slice(0,4)),g=id?this.ygGet(id):{id:'y'+uid(),title:'',area:'',y:cy,date:'',why:'',m:{n:'',u:'',start:0,target:0,cur:0},color:'#C4A4FF',c:today()};
+  if(!g)return;this._ygE=JSON.parse(JSON.stringify(g));this._ygNew=!id;this.ygForm()},
+ygForm(){const g=this._ygE,m=g.m||{},ph=g.ph?this.visSrc(g.ph):'';
+  this.open(`<div class="row"><div class="h2 sp">${this._ygNew?'Новая цель':'Цель'}</div><button class="xcl" onclick="APP.close()" aria-label="Закрыть">${I.x}</button></div>
+  <div class="f"><label class="lbl">Цель</label><input id="ygT" value="${esc(g.title)}" placeholder="Пробежать полумарафон"></div>
+  <div class="f2"><div class="f"><label class="lbl">Сфера жизни</label><select id="ygA"><option value="">не выбрана</option>${AREAS.map(a=>`<option value="${a[0]}" ${g.area===a[0]?'selected':''}>${a[1]}</option>`).join('')}</select></div>
+   <div class="f"><label class="lbl">Срок</label><input type="date" id="ygD" value="${g.date||''}"></div></div>
+  <div class="lbl" style="margin:14px 0 6px">Результат в числах</div>
+  <div class="f2"><div class="f"><label class="small mut">Что измеряешь</label><input id="ygMn" value="${esc(m.n||'')}" placeholder="балл теста"></div><div class="f"><label class="small mut">Единица</label><input id="ygMu" value="${esc(m.u||'')}" placeholder="кг, глав, оплат"></div></div>
+  <div class="f3"><div><label class="small mut">Старт</label><input id="ygMs" inputmode="decimal" value="${this.ygNum(m.start)}"></div><div><label class="small mut">Цель</label><input id="ygMt" inputmode="decimal" value="${this.ygNum(m.target)}"></div><div><label class="small mut">Сейчас</label><input id="ygMc" inputmode="decimal" value="${this.ygNum(m.cur)}"></div></div>
+  <div class="f"><label class="lbl">Зачем мне это</label><textarea id="ygW" data-nt placeholder="Что изменится, когда цель будет взята">${esc(g.why||'')}</textarea></div>
+  <div class="f"><label class="lbl">Фото</label>${ph?`<img src="${ph}" alt="" style="width:100%;max-height:160px;object-fit:cover;border-radius:14px;margin-bottom:8px">`:''}<input type="file" accept="image/*" onchange="APP.ygPhoto(this)"></div>
+  ${this._ygNew?'':`<div class="f"><label class="row" style="cursor:pointer"><input type="checkbox" id="ygDn" style="width:auto" ${g.done?'checked':''}> Цель взята</label></div>`}
+  <div class="row" style="margin-top:14px"><button class="btn pr sp" onclick="APP.ygSave()">Сохранить</button>${this._ygNew?'':`<button class="btn del" onclick="APP.ygDel()">Удалить</button>`}</div>`)},
+ygKeep(){const g=this._ygE,v=k=>($(k)||{}).value,n=k=>+String(v(k)||'0').replace(',','.')||0;if(!$('ygT'))return;
+  g.title=v('ygT')||'';g.area=v('ygA')||'';g.date=v('ygD')||'';if(g.date)g.y=g.date.slice(0,4);g.why=v('ygW')||'';g.m={n:v('ygMn')||'',u:v('ygMu')||'',start:n('ygMs'),target:n('ygMt'),cur:n('ygMc')};if($('ygDn'))g.done=$('ygDn').checked},
+async ygPhoto(inp){const f=(inp.files||[])[0];if(!f)return;this.ygKeep();const id='g'+uid();await this.visPut(f,id);const old=this._ygE.ph;this._ygE.ph=id;if(old)this._ygOld=old;this.ygForm()},
+ygSave(){this.ygKeep();const g=this._ygE;if(!g.title.trim())return this.toast('Нужно название цели');g.upd=Date.now();const A=this.ygAll(),i=A.findIndex(x=>x.id===g.id);
+  if(i<0)A.push(g);else{if(A[i].ph&&A[i].ph!==g.ph)this.visRemove(A[i].ph);A[i]=g}this.save();this.close();this.render();this.toast('Сохранено')},
+ygDel(){if(!confirm('Удалить цель? Задачи и привычки останутся'))return;const id=this._ygE.id,g=this.ygGet(id);this.S.yg=this.ygAll().filter(x=>x.id!==id);
+  (this.S.tasks||[]).forEach(x=>{if(x.goal===id){delete x.goal;x.t=Date.now()}});(this.S.habits||[]).forEach(h=>{if(h.goal===id)delete h.goal});
+  this.S.del=this.S.del||[];this.S.del.push(id);if(g&&g.ph)this.visRemove(g.ph);this.save();this.close();this.sub=null;this.render()},
 vTracker(){const h=`<div class="h1">Привычки</div>__S1____S2__`+this.pvHabits().replace(/__S\d__/g,'');
   setTimeout(()=>{document.querySelectorAll('.acw').forEach(w=>{w._data=(this._series||{}).main||[]});this.acBind()},0);return h},
 jSet(d,k,v,re){const S=this.S;S.checkin=S.checkin||{};const c=S.checkin[d]=Object.assign({energy:0,sleep:'',win:'',top:'',note:''},S.checkin[d]||{});c[k]=v;c.t=Date.now();this.save();if(re){this.buzz(6);this.render()}else this.toast('Сохранено')},
@@ -9133,7 +9368,7 @@ lang(){return ((this.S.pref||{}).lang)||'ru'},
 syncLang(){try{if(!this.user||!this.sb)return;const l=this.lang();if((this.user.user_metadata||{}).lang===l)return;this.sb.auth.updateUser({data:{lang:l}}).then(r=>{if(r&&r.data&&r.data.user)this.user=r.data.user}).catch(()=>{})}catch(e){}},
 tt(m){if(this.lang()!=='en'||!m||!/[А-ЯЁа-яё]/.test(m))return m;const e=document.createElement('div');e.textContent=m;this.tr(e);return e.textContent},
 async setLang(l,q){this.S.pref=this.S.pref||{};this.S.pref.lang=l;document.documentElement.lang=l;this.save();this.syncLang();if(l==='en')await this.loadDict();this.render();if(!q)this.toast(l==='en'?'Language: English':'Язык: русский')},
-async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=341');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
+async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=342');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
 /* перевод отрендеренного текста: ищем русские фрагменты и подставляем словарь */
 tr(root){if(this.lang()!=='en'||!root)return;if(!this._dict){document.body.classList.add('dw');if(!this._dwp){this._dwp=1;this.loadDict().then(()=>{document.body.classList.remove('dw');this.render()})}return}const D=this._dict;
   const look=k=>{if(!k)return null;if(D[k]!==undefined)return D[k];const m=k.match(/^(.*?)([.:,!?…»)]+)$/);if(m&&m[1]){const b=look(m[1]);if(b!=null)return b+m[2]}
@@ -9309,6 +9544,7 @@ merge(a,b){
   m.chl={};for(const src of [a.chl||{},b.chl||{}])for(const w in src)m.chl[w]=[...new Set([...(m.chl[w]||[]),...src[w]])];
   const pm=new Map();[...(a.pages||[]),...(b.pages||[])].forEach(x=>{if(m.del.includes(x.id))return;const q=pm.get(x.id);if(!q||(x.upd||0)>(q.upd||0))pm.set(x.id,x)});m.pages=[...pm.values()];
   const thm=new Map();[...(a.thoughts||[]),...(b.thoughts||[])].forEach(x=>{if(m.del.includes(x.id))return;const q=thm.get(x.id);if(!q||(x.upd||0)>(q.upd||0))thm.set(x.id,x)});m.thoughts=[...thm.values()];
+  const ygm=new Map();[...(a.yg||[]),...(b.yg||[])].forEach(x=>{if(m.del.includes(x.id))return;const q=ygm.get(x.id);if(!q||(x.upd||0)>(q.upd||0))ygm.set(x.id,x)});m.yg=[...ygm.values()];
   m.fv={};for(const src of [old.fv||{},nw.fv||{}])for(const d in src)m.fv[d]=Object.assign({},m.fv[d]||{},src[d]);
   return m;
 },

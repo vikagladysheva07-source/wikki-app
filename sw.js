@@ -1,6 +1,6 @@
 // VOLYO · офлайн-кэш. Страница — мгновенно из кэша, свежая версия в фоне; остальное — кэш первым.
-const V='tw-v341';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png','./ocean.jpg','./shark.svg','./favicon.png','./icon-192.png','./logo-volyo.png','./v-mark.png','./i18n-en.json?v=341'];
+const V='tw-v342';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png','./ocean.jpg','./shark.svg','./favicon.png','./icon-192.png','./logo-volyo.png','./v-mark.png','./i18n-en.json?v=342'];
 /* картинки живут в отдельном кэше, который не стирается при обновлении версии: фото программ и целей видны без интернета */
 const MEDIA='tw-media-1';
 const PICS=['./prog-w12.jpg','./prog-h75.jpg','./prog-m6.jpg','./ocean-w.jpg','./ocean-2.jpg','./gem-dark.webp','./gem-lit.webp','./diary.webp','./mayak.webp','./side-str.webp','./side-int.webp','./side-spi.webp','./side-biz.webp','./side-dis.webp','./badge-96.png'];
