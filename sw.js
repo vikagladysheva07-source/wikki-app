@@ -1,8 +1,11 @@
 // VOLYO · офлайн-кэш. Страница — мгновенно из кэша, свежая версия в фоне; остальное — кэш первым.
-const V='tw-v335';
+const V='tw-v336';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png','./ocean.jpg','./shark.svg','./favicon.png','./icon-192.png','./logo-volyo.png','./v-mark.png','./i18n-en.json?v=273'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+/* картинки живут в отдельном кэше, который не стирается при обновлении версии: фото программ и целей видны без интернета */
+const MEDIA='tw-media-1';
+const PICS=['./prog-w12.jpg','./prog-h75.jpg','./prog-m6.jpg','./ocean-w.jpg','./ocean-2.jpg','./gem-dark.webp','./gem-lit.webp','./diary.webp','./mayak.webp','./side-str.webp','./side-int.webp','./side-spi.webp','./side-biz.webp','./side-dis.webp','./badge-96.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>caches.open(MEDIA).then(c=>Promise.all(PICS.map(u=>c.match(u).then(h=>h||c.add(u)).catch(()=>{}))))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==MEDIA).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* кэш на iPhone иногда зависает или ломается: ждём его не дольше 1,5 с, дальше идём в сеть */
 const CM=(q,o)=>Promise.race([caches.match(q,o).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),1500))]);
 self.addEventListener('fetch',e=>{
@@ -18,6 +21,8 @@ self.addEventListener('fetch',e=>{
     e.waitUntil(net.catch(()=>{}));
     e.respondWith(CM('./',{ignoreSearch:true}).then(r=>r||CM('./index.html')).then(r=>r||net));
     return}
+  if(u.origin===location.origin&&/\.(jpe?g|png|webp|svg|gif)$/i.test(u.pathname)){
+    e.respondWith(caches.open(MEDIA).then(c=>CM(e.request,{ignoreSearch:true}).then(r=>r||c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request).then(res=>{if(res.ok)c.put(e.request,res.clone()).catch(()=>{});return res}))));return}
   e.respondWith(CM(e.request).then(r=>r||fetch(e.request).then(res=>{if(res.ok&&(u.origin===location.origin||/fonts|jsdelivr/.test(u.hostname))){const c=res.clone();caches.open(V).then(x=>x.put(e.request,c)).catch(()=>{})}return res})));
 });
 // пуш-уведомления: {title, body, tab}
