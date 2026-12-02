@@ -190,6 +190,12 @@ html body #app .kmeta .km-r{display:inline-flex;align-items:center;gap:4px}
 #sheet .te-gr{flex:none;width:22px;height:30px;display:grid;place-items:center;color:#5F5B70;touch-action:none;cursor:grab;margin-left:2px}
 #sheet .te-gr svg{width:14px;height:14px;fill:currentColor}
 #sheet .te-r.drg{background:rgba(196,164,255,.08)!important;border-radius:12px!important}
+/* ввод задачи: под строкой видно, что распознано */
+#sheet .nt-pv{display:none;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:2px 2px 12px;font-size:13px;color:#C9B8FF;border:0!important;background:none!important;box-shadow:none!important;padding:0!important}
+#sheet .nt-pv.on{display:flex}
+#sheet .nt-pv em{flex:0 0 100%;font-style:normal;font-size:12px;color:#8F8FA3;padding-left:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheet .nt-pv{color:#C9B8FF}#sheet .nt-pv svg{width:14px;height:14px;flex:none}
+html body #modal #sheet #ntPv,html body #modal #sheet > #ntPv{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;border-radius:0!important}
 </style>
 <style id="fcm-css">
 .fg{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 46%,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -18px 28px rgba(0,0,0,.3),0 16px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -4759,7 +4765,7 @@ safeIds(o,dep){if(!o||typeof o!=='object'||(dep|0)>12)return o;const ok=/^[A-Za-
     else if(Array.isArray(v)&&/(ids|Ids)$/.test(k))o[k]=v.map(x=>typeof x==='string'&&!ok.test(x)?x.replace(/[^A-Za-z0-9_.:-]/g,'').slice(0,64)||'x':x);
     else if(v&&typeof v==='object')this.safeIds(v,(dep|0)+1)}return o},
 norm(s){this.safeIds(s);const f=this.fresh();for(const k in f)if(s[k]==null)s[k]=f[k];(s.habits||[]).forEach(h=>{if(h&&h.kind==='scale')h.kind='check'});if(!s.pref.d0){const ds=[...Object.keys(s.hlog||{}),...Object.keys(s.log||{}),...Object.keys(s.checkin||{}),...(s.habits||[]).map(h=>h.created).filter(Boolean),...(s.tasks||[]).map(x=>x.date).filter(Boolean)].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort();s.pref.d0=ds[0]&&ds[0]<today()?ds[0]:today()}const HL=s.hlog||{};(s.habits||[]).forEach(h=>{for(const d in HL){const v=HL[d]&&HL[d][h.id];if(v&&(!h.created||d<h.created))h.created=d}});const AM={travel:'fun',comm:'rel'};(s.goals||[]).forEach(g=>{if(AM[g.area])g.area=AM[g.area]});(s.archive||[]).forEach(x=>(x.goals||[]).forEach(g=>{if(AM[g.area])g.area=AM[g.area]}));return s},
-load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.sprint)return this.norm(s)}catch(e){}return this.fresh()},
+load(){if(!this._ntL){this._ntL=1;document.addEventListener('input',e=>{if(e.target&&e.target.id==='nT')APP.ntLive()})}try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.sprint)return this.norm(s)}catch(e){}return this.fresh()},
 save(){this._ssC=null;this._tix=Object.fromEntries(this.S.tactics.map(t=>[t.id,t]));this.S.t=Date.now();this.trackMarks();try{localStorage.setItem(KEY,JSON.stringify(this.S))}catch(e){}
   if(this.user){clearTimeout(this._pt);this._pt=setTimeout(()=>this.push(),1200)}},
 toast(m,undo,act){const t=$('toast');t.innerHTML=esc(m)+(undo?` <button class="tundo" onclick="APP.undo()">Отменить</button>`:'')+(act?` <button class="tundo" onclick="${act[1]}">${act[0]}</button>`:'');this.tr(t);t.classList.toggle('act',!!(undo||act));t.classList.add('on');clearTimeout(this._tt);this._tt=setTimeout(()=>t.classList.remove('on'),act?6000:/по связке/.test(m)?6000:undo?4500:2000)},
@@ -4888,7 +4894,8 @@ parseTask(text,base){let t=' '+String(text||'').trim()+' ',d=base||this.day||tod
   else if(cut(/\s(каждую неделю|еженедельно|every week|weekly)\s/i))rp={f:'w'};
   else if(cut(/\s(каждый месяц|ежемесячно|every month|monthly)\s/i))rp={f:'m'};
   else if(cut(/\s(каждый год|ежегодно|every year|yearly|annually)\s/i))rp={f:'y'};
-  if(cut(/\s(сегодня|today)\s/i)){d=td;hit='сегодня'}
+  let span='';if(cut(/\s(на этой неделе|на неделе|до конца недели|this week)\s/i))span='w';else if(cut(/\s(в этом месяце|до конца месяца|this month)\s/i))span='m';
+  if(span){}else if(cut(/\s(сегодня|today)\s/i)){d=td;hit='сегодня'}
   else if(cut(/\s(послезавтра|day after tomorrow)\s/i)){d=add(td,2);hit='послезавтра'}
   else if(cut(/\s(завтра|tomorrow)\s/i)){d=add(td,1);hit='завтра'}
   else if((m=cut(/\sin\s(\d{1,2})\s*days?\s/i))){d=add(td,+m[1]);hit='через '+m[1]+' '+APP.pl(+m[1],'день','дня','дней')}
@@ -4906,7 +4913,7 @@ parseTask(text,base){let t=' '+String(text||'').trim()+' ',d=base||this.day||tod
   let pr=0;if((m=cut(/\s!([1-3])\s/))){pr=4-(+m[1])}else if((m=cut(/\s(!{1,3})\s/))){pr=m[1].length}
   const tags=[];let g;while((g=t.match(/\s#([\p{L}][\p{L}\d_-]*)/u))){tags.push(g[1].toLowerCase());t=t.replace(g[0],' ')}
   if(rp){if(rp.f==='w'&&!rp.days)rp.days=[pd(d).getDay()];if(rp.f==='m')rp.dom=+d.slice(8)}
-  const title=t.replace(/\s+/g,' ').trim();return {title:title||String(text).trim(),date:d,tm,hit,pr,tags,rep:rp}},
+  const title=t.replace(/\s+/g,' ').trim();return {title:title||String(text).trim(),date:d,tm,hit,pr,tags,rep:span?null:rp,span}},
 tmR(x){return x.tm?x.tm+(x.tm2&&x.tm2>x.tm?'–'+x.tm2:''):''},
 taskWhen(x){return this.tmR(x)},
 /* перенос не прячет невыполненное: день, откуда задачу убрали, помнит её как запланированную и не сделанную */
@@ -7047,12 +7054,18 @@ ntSet(k,v){this.ntKeep();this._tn[k]=v;this.ntRender()},
 ntPick(k,v){this.ntKeep();const q=this._tn;q[k]=v;q.panel='';this.ntRender()},
 ntPanel(k){this.ntKeep();const q=this._tn;q.panel=q.panel===k?'':k;this.ntRender();if(q.panel==='sub')setTimeout(()=>{const e=$('nS');e&&e.focus()},60)},
 ntDateTxt(){const q=this._tn,td=today();return (q.date===td?'Сегодня':q.date===add(td,1)?'Завтра':WD[pd(q.date).getDay()]+', '+fd(q.date))+(q.tm?' · '+(q.tm2&&q.tm2>q.tm?q.tm+'–'+q.tm2:q.tm):'')},
+ntLive(){const e=$('nT'),q=this._tn;if(!e||!q)return;let pv=$('ntPv');if(!pv){pv=document.createElement('div');pv.id='ntPv';pv.className='nt-pv';e.after(pv)}
+  const v=e.value,P=v.trim()?this.parseTask(v,q.date):null,chs=document.querySelector('#sheet .nt-ch span');if(chs)chs.textContent=this.ntDateTxt();if(!P||P.title===v.trim()){pv.innerHTML='';pv.classList.remove('on');return}
+  const td=today(),ds=P.date===td?'Сегодня':P.date===add(td,1)?'Завтра':WD[pd(P.date).getDay()]+', '+fd(P.date),PN=['','Низкий','Средний','Высокий'];
+  const ch=[P.span==='w'?'На эту неделю':P.span==='m'?'На этот месяц':P.date!==q.date||P.hit?ds:'',P.tm?P.tm:'',P.pr?PN[P.pr]:'',P.rep?this.kRepTxt(P.rep):'',...(P.tags||[]).map(g=>'#'+g)].filter(Boolean);
+  pv.innerHTML=ch.length?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${ch.map(c=>esc(c)).join(' · ')}</span><em>${esc(P.title)}</em>`:'';pv.classList.toggle('on',!!ch.length);if(chs&&(P.hit||P.date!==q.date))chs.textContent=ds+(P.tm?', '+P.tm:'')},
 ntSave(){this.ntKeep();const q=this._tn;if(!q.title.trim()){const e=$('nT');e&&e.focus();return}
   const P=this.parseTask(q.title,q.date),o={id:'k'+uid(),title:P.title,date:P.date,tm:q.tm||P.tm||'',done:'',t:Date.now()},pr=q.pr||P.pr||0;if(q.tm&&q.tm2&&q.tm2>q.tm)o.tm2=q.tm2;
   if(pr)o.pr=pr;if(q.area)o.area=q.area;if(P.tags.length)o.tags=P.tags;
   if(q.rep){o.rep={f:q.rep};if(q.rep==='w')o.rep.days=[pd(o.date).getDay()];if(q.rep==='m')o.rep.dom=+o.date.slice(8)}else if(P.rep)o.rep=P.rep;
   if(q.sub.length)o.sub=q.sub.map(t=>({id:'s'+uid(),t,d:0}));
-  this.S.tasks=this.S.tasks||[];this.S.tasks.push(o);this.track('task_add',null,'day');this.save();this.close();this.render();this.buzz(8);
+  if(P.span){const td0=today();o.span=P.span;o.ps=P.span==='w'?this.monday(td0):td0.slice(0,7)+'-01';o.due=P.span==='w'?add(o.ps,6):iso(new Date(+td0.slice(0,4),+td0.slice(5,7),0));o.date=SPAN_D;o.tm='';delete o.rep}
+  this.S.tasks=this.S.tasks||[];this.S.tasks.push(o);this.track('task_add',null,'day');this.save();this.close();this.render();this.buzz(8);if(o.span){this.toast(o.span==='w'?'Задача на эту неделю':'Задача на этот месяц');return}
   const tdd=today(),w=o.date===tdd?'сегодня':o.date===add(tdd,1)?'завтра':WD[pd(o.date).getDay()]+', '+fd(o.date);this.toast('Задача на '+w+(o.tm?' в '+this.tmR(o):''))},
 ntRender(){const q=this._tn,pr=q.pr,ar=this.areaList();let pn='';
   if(q.panel==='pr')pn=`<div class="nt-pr">${[0,1,2,3].map(n=>`<button class="${pr===n?'on':''}" style="--c:${n?this.PRC[n]:'#9C9AA3'}" onclick="APP.ntPick('pr',${n})">${this.kFlag(n,16)}<span>${this.PRN[n].replace('Без приоритета','Нет')}</span></button>`).join('')}</div>`;
