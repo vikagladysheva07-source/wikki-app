@@ -3486,5 +3486,18 @@
  "По дням недели": "Days of the week",
  "Удалить только эту": "Delete only this one",
  "Удалить все повторения": "Delete all repeats",
- "Повторяющаяся задача": "Repeating task"
+ "Повторяющаяся задача": "Repeating task",
+ "Без времени": "No time",
+ "Окончание": "Ends",
+ "Не указано": "Not set",
+ "Не выбрана": "Not set",
+ "Детали": "Details",
+ "На эту неделю": "This week",
+ "На неделю": "For the week",
+ "На этот месяц": "This month",
+ "На месяц": "For the month",
+ "Задача на неделю без дня": "Task for the week, no set day",
+ "Задача на месяц без дня": "Task for the month, no set day",
+ "Задача на неделю": "Task for the week",
+ "Задача на месяц": "Task for the month"
 }

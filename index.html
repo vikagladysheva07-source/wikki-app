@@ -100,6 +100,72 @@ html body #app .ovl-x{flex:none;width:30px!important;height:30px!important;min-h
 #sheet .kopt-days button{flex:1;min-height:36px!important;padding:0!important;border-radius:10px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important;font-size:13px;color:#A9A4B6}
 #sheet .kopt-days button.on{background:rgba(196,164,255,.12)!important;border-color:rgba(196,164,255,.4)!important;color:#F4F1EC}
 html body #sheet .kopt-list button.on,html body #sheet .kopt-list button:hover,html body #sheet .kopt-r:hover{background:none!important;border:0!important;box-shadow:none!important;outline:0}
+/* окно задачи v2: когда · подзадачи · детали */
+#sheet .te-h{display:flex;align-items:center;margin-bottom:14px}
+#sheet .te-ok{background:none!important;border:0!important;box-shadow:none!important;font:inherit;font-size:15px;font-weight:600;color:#C4A4FF!important;padding:8px 4px!important;min-height:0!important}
+#sheet .te-tl{display:flex;align-items:flex-start;gap:12px}
+#sheet .te-ck{flex:none;width:26px!important;height:26px!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:1.8px solid rgba(255,255,255,.4)!important;background:none!important;margin-top:4px;display:grid!important;place-items:center;color:#EDE6FF}
+#sheet .te-ck.on{border-color:#C4A4FF!important;background:rgba(196,164,255,.18)!important}
+#sheet .te-ck svg{width:14px;height:14px}
+#sheet .te-ck.kp3{border-color:rgb(237 230 255)!important;box-shadow:0 0 8px rgb(201 184 255 / .4)}#sheet .te-ck.kp2{border-color:rgb(168 139 255)!important}#sheet .te-ck.kp1{border-color:rgb(107 79 216)!important}
+#sheet .te-tl .te-t{flex:1;margin:0!important}
+#sheet .te-n{margin:4px 0 6px 38px!important;width:calc(100% - 38px)!important}
+#sheet .te-lb{font-size:12.5px;font-weight:500;color:#8F8FA3;margin:18px 4px 8px}
+#sheet .kopt{margin:0!important}
+#sheet .kopt>.kopt-r+.kopt-r,#sheet .kopt>.kopt-list+.kopt-r,#sheet .kopt>.kopt-days+.kopt-r{border-top:1px solid rgba(255,255,255,.06)!important}
+#sheet .kopt-l small{display:block;font-size:12px;font-weight:400;color:#8F8FA3;margin-top:2px}
+#sheet .kw-seg{display:flex;gap:4px;padding:4px;margin:10px 10px 6px;border-radius:13px;background:rgba(255,255,255,.05)}
+#sheet .kw-seg button{flex:1;min-height:34px!important;padding:0!important;border-radius:10px!important;background:none!important;border:0!important;box-shadow:none!important;font:inherit;font-size:13.5px;color:#A9A4B6}
+#sheet .kw-seg button.on{background:rgba(255,255,255,.1)!important;color:#F4F1EC;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important}
+#sheet .kw-strip{display:flex;gap:4px;padding:8px 10px 10px}
+#sheet .kw-dc{flex:1;min-height:54px!important;padding:0!important;border-radius:12px!important;background:none!important;border:0!important;box-shadow:none!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#sheet .kw-dc em{font-style:normal;font-size:11px;color:#8F8FA3}
+#sheet .kw-dc b{font-size:16px;font-weight:600;color:#A9A4B6}
+#sheet .kw-dc.td em{color:#C4A4FF}
+#sheet .kw-dc.on{background:rgba(196,164,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(196,164,255,.38)!important}
+#sheet .kw-dc.on b{color:#F4F1EC}
+#sheet .kw-tm .k-tm{width:auto!important;min-width:0;max-width:96px;background:none!important;border:0!important;padding:0 2px!important;font:inherit;font-size:14px;color:#A9A4B6;text-align:right;box-shadow:none!important}
+#sheet .kw-tm .k-dash{color:#77738A}
+#sheet .kw-dt{position:relative;cursor:pointer}
+#sheet .kw-dt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#sheet .kw-r{min-height:56px!important}
+#sheet .kw-ok{width:18px;height:18px;color:#C4A4FF;flex:none}
+#sheet .kw-note{font-size:12.5px;line-height:1.45;color:#8F8FA3;padding:4px 16px 14px}
+#sheet .kw-mg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px 6px}
+#sheet .kw-mg button{min-height:44px!important;padding:0!important;border-radius:12px!important;background:none!important;border:0!important;box-shadow:none!important;font:inherit;font-size:13.5px;color:#A9A4B6;display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+#sheet .kw-mg button small{font-size:10px;color:#77738A}
+#sheet .kw-mg button.on{background:rgba(196,164,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(196,164,255,.38)!important;color:#F4F1EC}
+#sheet .kpr-d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+#sheet .kw-tg input{flex:1;min-width:0;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font:inherit;font-size:14px;color:#A9A4B6;text-align:right}
+#sheet .kopt.te-cl{padding:4px 4px}
+#sheet .te-del{display:block;width:100%;margin:22px 0 6px;background:none!important;border:0!important;box-shadow:none!important;font:inherit;font-size:14px;color:#C99AAE!important}
+/* задачи без дня: неделя и месяц */
+html body #app .spn{margin:0 0 16px}
+html body #app .spn-h{display:flex;align-items:baseline;gap:8px;margin:2px 4px 10px}
+html body #app .spn-h b{font-size:15px;font-weight:600}
+html body #app .spn-h span{font-size:12.5px;color:#8F8FA3}
+html body #app .spn-a{width:30px!important;height:30px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;color:#C4A4FF!important;align-self:center}
+html body #app .spn-a svg{width:15px;height:15px}
+html body #app .spn-c{margin-bottom:10px;border-radius:16px;padding:14px 12px 14px 14px;background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.13),rgba(0,0,0,0) 50%),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.016) 60%,rgba(0,0,0,.18)),rgba(12,10,22,.45);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+html body #app .spn-c.dn{opacity:.55}
+html body #app .spn-r{display:flex;align-items:center;gap:13px}
+html body #app .spn-r .wag-k{width:26px;height:26px;flex:none}
+html body #app .spn-t{flex:1;min-width:0;text-align:left;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font:inherit;color:#F4F1EC}
+html body #app .spn-t b{display:block;font-size:14px;font-weight:500}
+html body #app .spn-t em{display:block;font-style:normal;font-size:12px;color:#8F8FA3;margin-top:3px}
+html body #app .spn-d{font-size:12.5px;color:#A9A4B6;flex:none}
+html body #app .spn-x{width:30px!important;height:30px!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#8F8FA3!important;display:grid!important;place-items:center;transition:transform .2s}
+html body #app .spn-x.op{transform:rotate(90deg)}
+html body #app .spn-x svg{width:16px;height:16px}
+html body #app .spn-s{display:flex;flex-direction:column;gap:2px;margin:10px 0 0 39px}
+html body #app .spn-0{display:flex!important;align-items:center;gap:8px;width:100%;margin:0 0 14px;padding:12px 14px!important;border-radius:14px!important;background:none!important;border:1px dashed rgba(255,255,255,.14)!important;box-shadow:none!important;font:inherit;font-size:13.5px;color:#8F8FA3!important;text-align:left}
+html body #app .spn-0 svg{width:15px;height:15px}
+#sheet .te-cl .te-r.on{background:none!important;border:0!important;box-shadow:none!important}#sheet .te-cl .te-c{border-radius:50%!important}#sheet .te-cl .te-r{border-radius:0!important}#sheet .kw-dt em{font-style:normal}
+@media(min-width:1024px){html body #app .spn,html body #app .spn-0{grid-column:1/-1}html body #app .spn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}html body #app .spn-h{grid-column:1/-1;margin-bottom:0}html body #app .spn-c{margin:0}html body #app .spn-0{max-width:420px;justify-self:start}}
+/* окно задачи в стиле карточек: стекло, блик, фиолетовый отсвет */
+html body #sheet:has(.te-tl){background:radial-gradient(120% 55% at 0% 0%,rgba(255,255,255,.11),rgba(0,0,0,0) 52%),radial-gradient(90% 45% at 100% 0%,rgba(196,164,255,.09),rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(12,9,22,.62),rgba(9,7,16,.86) 45%,rgba(8,6,14,.94)),url(ocean.jpg) center top/cover,#0b0913!important;border:1px solid rgba(255,255,255,.12)!important;border-bottom:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 -24px 60px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(26px) saturate(1.25)!important;backdrop-filter:blur(26px) saturate(1.25)!important}
+html body #sheet:has(.te-tl) .kopt{background:radial-gradient(110% 90% at 0% 0%,rgba(255,255,255,.10),rgba(0,0,0,0) 50%),radial-gradient(80% 60% at 100% 0%,rgba(196,164,255,.05),rgba(0,0,0,0) 60%),linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.012) 60%,rgba(0,0,0,.14)),rgba(12,10,22,.35)!important;border:1px solid rgba(255,255,255,.11)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)!important}
+html body #sheet:has(.te-tl) .kw-seg{background:rgba(255,255,255,.06)}
 </style>
 <style id="fcm-css">
 .fg{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 46%,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -18px 28px rgba(0,0,0,.3),0 16px 34px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
@@ -4496,7 +4562,7 @@ html body #app .wag-k.kp3{border-color:rgb(237 230 255);background:rgb(237 230 2
 <script>
 /* Публичные значения Supabase — они и так видны в браузере. Данные защищены RLS: каждый видит только свою строку. */
 const CFG={url:'https://amcbxjwgiqphqikzcxfj.supabase.co',key:'sb_publishable_pDMx4w2cbHbuf7Y6cHiE2g_mFT8hlPB'};
-const KEY='tw12';
+const KEY='tw12';const SPAN_D='9999-12-31';
 const SHARK=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-9 52 52)" fill="#fff"><path d="M94 52 C89 43.5 78.5 37.5 65 36.8 C62 36.6 60 36.6 58.5 36.6 C56 28.5 51.5 21 45 15.5 C47 23.5 47 31 44.8 38.6 C36.5 40.6 29.5 44.5 24 49 Q 19 31 8 22 Q 13 39 17.5 52.5 Q 13 66 9 81 Q 20 70 24 56 C31 60.5 40 64.2 49.5 65 C52 71.5 56.5 77 62.5 81 C61.3 74.5 61.8 69 63.8 65.2 C75.5 64.6 86 60.5 94 52 Z"/><path d="M36 61.5 C37 65 39 67.6 41.6 69 C41 66.4 41 64.4 41.7 62.4 Z"/></g><g transform="rotate(-9 52 52)"><g stroke="#7C5CE6" stroke-width="1.9" stroke-linecap="round" fill="none"><path d="M65.5 45.5 C64.7 48.5 64.7 52 65.6 55.5"/><path d="M69.5 44.8 C68.6 48.3 68.6 52.3 69.6 56"/><path d="M73.5 44.6 C72.6 48 72.6 52 73.6 55.6"/></g><circle cx="83.5" cy="47" r="2.3" fill="#7C5CE6"/><path d="M91.5 53.2 C87.5 55.4 83 56 78.8 55.5" stroke="#7C5CE6" stroke-width="1.6" stroke-linecap="round" fill="none"/></g></svg>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4821,7 +4887,7 @@ tmR(x){return x.tm?x.tm+(x.tm2&&x.tm2>x.tm?'–'+x.tm2:''):''},
 taskWhen(x){return this.tmR(x)},
 /* перенос не прячет невыполненное: день, откуда задачу убрали, помнит её как запланированную и не сделанную */
 kMv(x,nd){if(!x||x.done||!nd||!x.date||nd<=x.date)return;const td=today();if(x.date>td)return;const a=new Set(x.mvf||[]);a.add(x.date);if(x.date<td&&nd>td)a.add(td);x.mvf=[...a].sort().slice(-40)},
-taskMove(id,d){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;this.snap();this.kMv(x,d);x.date=d;x.t=Date.now();this.save();this.close();this.render();this.toast(d===add(today(),1)?'Перенесено на завтра':'Перенесено на '+fd(d),true)},
+taskMove(id,d){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;this.snap();if(x.span){delete x.span;delete x.ps;delete x.due}this.kMv(x,d);x.date=d;x.t=Date.now();this.save();this.close();this.render();this.toast(d===add(today(),1)?'Перенесено на завтра':'Перенесено на '+fd(d),true)},
 plHead(dp){const td=today(),d=this.day,dd=pd(d),C=2*Math.PI*46,p=dp.n?dp.p:0,pc=Math.round(p*100);
   const ttl=d===td?'Сегодня':d===add(td,-1)?'Вчера':d===add(td,1)?'Завтра':WDF[dd.getDay()].charAt(0).toUpperCase()+WDF[dd.getDay()].slice(1);
   return `<div class="dcard"><div class="dc-t"><button class="dc-n" onclick="APP.shiftDay(-1)" aria-label="Прошлый день">${I.l}</button><button class="dc-d" onclick="APP.dayMenu()"><b>${ttl}</b><span>${WDF[dd.getDay()]}, ${fd(d)}</span></button><button class="dc-n" onclick="APP.shiftDay(1)" aria-label="Следующий день">${I.r}</button></div>
@@ -5182,7 +5248,7 @@ vPlanWeek(){const td=today(),off=this._plw||0,m0=add(this.monday(td),off*7),WD7=
   const lab=d=>fd(d);
   let h=`<div class="pw-nav"><button class="tp-c" onclick="APP._plw=${off-1};APP.render()" aria-label="Прошлая неделя"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sp pw-ch">${this.wkChart(days,td)}</div><button class="tp-c" onclick="APP._plw=${off+1};APP.render()" aria-label="Следующая неделя"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
    ${this._plwList?this.pcWeek(days,td,m0):''}`;
-  if(!this._plwList)return h+(this.vWeekAg(days,td));
+  if(!this._plwList)return h+this.spanBlock('w',m0)+(this.vWeekAg(days,td));
   days.forEach((d,i)=>{const L=T.filter(x=>x.date===d).sort((a,b)=>(!!a.done-!!b.done)||this.cmpT(a,b)),a=d<=td?this.dayAll(d):null,pct=a&&a.n?Math.round(a.p*100):null;
     h+=`<div class="pw-day ${d===td?'td':''} ${d<td?'past':''}"><div class="pw-dh"><button class="pw-dt" onclick="APP.plOpenDay('${d}')"><b>${WD7[i]}</b><em>${lab(d)}${pct!=null?' · '+pct+'%':''}</em></button>${pct!=null?`<span class="pw-bar"><i style="width:${pct}%"></i></span>`:'<span class="sp"></span>'}<button class="pw-add" onclick="APP.plAddOn('${d}','${WD7[i].toLowerCase()}')" aria-label="Добавить задачу">${MI.plus}</button></div>
      ${L.length?`<div class="pw-l" data-dd="${d}">${L.map(x=>this.plRow(x,false)).join('')}</div>`:`<div class="pw-l" data-dd="${d}"></div>`}</div>`});
@@ -5235,7 +5301,7 @@ vPlanMonth(){const td=today(),off=this._plm||0,b=new Date(+td.slice(0,4),+td.sli
     cells+=`<button class="mc-d ${d===sd?'on':''} ${d===td?'td':''} ${d<td?'pa':''}" data-dd="${d}" onclick="APP._pmd='${d}';APP.render()"><b>${+d.slice(8)}</b><u>${'<i></i>'.repeat(nd)}</u></button>`}
   const avg=sn?Math.round(sp/sn*100):0,open=T.filter(x=>!x.done&&x.date>=td).sort((a,c)=>a.date.localeCompare(c.date)||(a.tm||'99').localeCompare(c.tm||'99'));
   return `<div class="pw-nav"><button class="tp-c" onclick="APP._plm=${off-1};APP.render()" aria-label="Прошлый месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="sp"><b>${MONF[mo]} ${y}</b><em>${off===0?'этот месяц':''}</em></div><button class="tp-c" onclick="APP._plm=${off+1};APP.render()" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
-   <div class="mc"><div class="mc-w">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="mc-g">${cells}</div></div>
+   ${this.spanBlock('m',first)}<div class="mc"><div class="mc-w">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="mc-g">${cells}</div></div>
    <div class="pm-ag"><div class="pm-ah"><div class="sp"><b>${sd===td?'Сегодня':WDF[pd(sd).getDay()].charAt(0).toUpperCase()+WDF[pd(sd).getDay()].slice(1)}</b><em>${fd(sd)}</em></div><button class="pm-ob" onclick="APP.plOpenDay('${sd}')">Открыть день${MI.chev}</button><button class="pw-add" onclick="APP.plAddOn('${sd}','${fd(sd)}')" aria-label="Добавить задачу">${MI.plus}</button></div>
    ${(()=>{const Ls=T.filter(x=>x.date===sd).sort((a,c)=>(!!a.done-!!c.done)||this.cmpT(a,c));return Ls.length?`<div class="pw-l pm-l" data-dd="${sd}">${Ls.map(x=>this.plRow(x,false)).join('')}</div>`:`<div class="pm-e" data-dd="${sd}">На этот день ничего не запланировано.</div>`})()}</div>
    ${this.pcMonth(first,last,td)}`},
@@ -5271,7 +5337,7 @@ kSubSet(id,sid,v){const x=(this.S.tasks||[]).find(t=>t.id===id),s=x&&(x.sub||[])
 GRIP:'<button class="kgrip" aria-label="Перетащить" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>',
 kMeta(x){const td=today(),out=[];if(x.rep)out.push(`<span class="km-r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg>${this.kRepTxt(x.rep)}</span>`);
   (x.tags||[]).forEach(g=>out.push(`<span class="km-t">#${esc(g)}</span>`));return (x.note&&x.note.trim()?`<div class="knote">${esc(x.note.trim())}</div>`:'')+(out.length?`<div class="kmeta">${out.join('')}</div>`:'')},
-taskEdit(id){this._kmore=false;this._kopt=null;this._kdp=false;this.taskEditR(id)},
+taskEdit(id){this._kmore=false;this._kopt=null;this._kw=null;this._kdp=false;this.taskEditR(id)},
 kMore(id){this.kKeep(id);this._kmore=!this._kmore;this.taskEditR(id)},
 kMenu(id,mv){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;const td=today(),en=this.lang()==='en';
   const L=[['Сегодня',td],['Завтра',add(td,1)],['Через неделю',add(td,7)]];
@@ -5287,44 +5353,74 @@ kMenu(id,mv){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;const td
 /* удаление с отменой из меню задачи */
 kDelU(id,mode){const x=(this.S.tasks||[]).find(t=>t.id===id);if(x&&x.rep&&!x.done&&mode!==2)return this.kDelRep(id);this.close();this.snap();this.S.del=[...(this.S.del||[]),id];this.S.tasks=(this.S.tasks||[]).filter(t=>t.id!==id);this.save();this.render();this.toast(this.lang()==='en'?'Task deleted':'Задача удалена',true)},
 kOptRow(id,x,k){const open=this._kopt===k,en=this.lang()==='en';
+  if(k==='pr'){const N=['Нет','Низкий','Средний','Высокий'],p=x.pr||0;return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','pr')"><span class="kopt-l">Приоритет</span><em>${p?`<i class="kpr-d" style="--c:${this.PRC[p]}"></i>`:''}${N[p]}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${[3,2,1,0].map(n=>`<button class="${p===n?'on':''}" onclick="APP._kopt=null;APP.kPr('${id}',${n})"><span>${n?`<i class="kpr-d" style="--c:${this.PRC[n]}"></i>`:''}${N[n]}</span>${p===n?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')}
+  if(k==='goal'){const G=this.S.goals||[],g=G.find(z=>z.id===x.goal);return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','goal')"><span class="kopt-l">Цель</span><em>${g?esc(g.title):'Нет'}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${[{id:'',title:'Нет'},...G].map(z=>`<button class="${(x.goal||'')===z.id?'on':''}" onclick="APP._kopt=null;APP.kGoal('${id}','${z.id}')"><span>${esc(z.title)}</span>${(x.goal||'')===z.id?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')}
   if(k==='rep'){const f=(x.rep&&x.rep.f)||'',L=[['','Нет'],['d','Каждый день'],['wd','По будням'],['w','По дням недели'],['m','Каждый месяц'],['y','Каждый год']],cur=x.rep?this.kRepTxt(x.rep):'Нет';
     return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','rep')"><span class="kopt-l">Повтор</span><em>${esc(cur.charAt(0).toUpperCase()+cur.slice(1))}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${L.map(([v,l])=>`<button class="${f===v?'on':''}" onclick="APP.kRep('${id}','${v}')"><span>${l}</span>${f===v?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')
       +(x.rep&&x.rep.f==='w'?`<div class="kopt-days">${[1,2,3,4,5,6,0].map(d=>`<button class="${(x.rep.days||[]).includes(d)?'on':''}" onclick="APP.kRepDay('${id}',${d})">${WD[d]}</button>`).join('')}</div>`:'')}
   const A=[['','Нет'],...this.areaList().map(a=>[a[0],a[1]])],ca=(A.find(a=>a[0]===(x.area||''))||A[0])[1];
   return `<button class="kopt-r ${open?'open':''}" onclick="APP.kOpt('${id}','area')"><span class="kopt-l">Сфера</span><em>${esc(ca)}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`+(open?`<div class="kopt-list">${A.map(([v,l])=>`<button class="${(x.area||'')===v?'on':''}" onclick="APP._kopt=null;APP.kArea('${id}','${v}')"><span>${esc(l)}</span>${(x.area||'')===v?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`:'')},
+kGoal(id,g){const x=this.kKeep(id);if(!x)return;if(g)x.goal=g;else delete x.goal;x.t=Date.now();this.save();this.taskEditR(id)},
 kOpt(id,k){this.kKeep(id);this._kopt=this._kopt===k?null:k;this.taskEditR(id)},
 kDelRep(id){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;const en=this.lang()==='en';
   this.open(`<div class="km"><div class="km-h"><div class="sp"><b data-nt>${esc(x.title)}</b><em>${en?'Repeating task':'Повторяющаяся задача'}</em></div><button class="xcl" onclick="APP.close()" aria-label="Закрыть">${I.x}</button></div>
    <div class="menu km-a"><button onclick="APP.kSkipOnce('${id}')">${I.week}<span>${en?'Delete only this one':'Удалить только эту'}</span></button>
    <button class="warn" onclick="APP.kDelU('${id}',2)">${I.x}<span>${en?'Delete all repeats':'Удалить все повторения'}</span></button></div></div>`)},
 kSkipOnce(id){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x||!x.rep)return;this.close();this.snap();x.date=this.kNext(x);x.t=Date.now();(x.sub||[]).forEach(z=>z.d=0);this.save();this.render();const en=this.lang()==='en';this.toast(en?'Next one: '+fd(x.date):'Следующая: '+fd(x.date),true)},
-kDateTxt(x){const td=today(),l=x.date===td?'Сегодня':x.date===add(td,1)?'Завтра':x.date===add(td,-1)?'Вчера':WD[pd(x.date).getDay()];return l+', '+fd(x.date)+(x.tm?', '+this.tmR(x):'')+(x.rep?' ↻':'')},
+kDateTxt(x){if(x.span)return this.spanL(x);const td=today(),l=x.date===td?'Сегодня':x.date===add(td,1)?'Завтра':x.date===add(td,-1)?'Вчера':WD[pd(x.date).getDay()];return l+', '+fd(x.date)+(x.tm?', '+this.tmR(x):'')+(x.rep?' ↻':'')},
 kDateT(id){this.kKeep(id);this._kdp=!this._kdp;this.taskEditR(id)},
 kPrC(id){const x=this.kKeep(id);if(!x)return;x.pr=((x.pr||0)+1)%4;this.buzz(6);this.save();this.taskEditR(id)},
 kAuto(id){clearTimeout(this._kat);this._katId=id;this._kat=setTimeout(()=>{this._kat=null;this.kKeep(id)},350)},
 kSubKey(e,id,sid,el){if(e.key==='Enter'){e.preventDefault();this.kSubSet(id,sid,el.value);const n=$('kSn');n&&n.focus()}else if(e.key==='Backspace'&&!el.value){e.preventDefault();this.kSubDel(id,sid)}},
-taskEditR(id){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;const pr=x.pr||0,sb=x.sub||[],more=!!this._kmore,dp=!!this._kdp;
-  this.open(`<div class="te-h"><button class="xcl" onclick="APP.kKeep('${id}');APP.close();APP.render()" aria-label="Закрыть">${I.x}</button><span class="sp"></span><button class="te-b te-fl" style="--c:${pr?this.PRC[pr]:'#9C9AA3'}" onclick="APP.kPrC('${id}')" aria-label="Приоритет">${this.kFlag(pr,19)}</button><button class="te-b ${more?'on':''}" onclick="APP.kMore('${id}')" aria-label="Ещё">⋯</button></div>
-  <button class="te-dt" onclick="APP.kDateT('${id}')">${this.kDateTxt(x)}</button>
-  <div class="te-dp" ${dp?'':'hidden'}><div class="kqd kqd-c">${[['Сегодня',today()],['Завтра',add(today(),1)],['Неделя',add(today(),7)]].map(([l,v])=>`<button onclick="$('kD').value='${v}';APP.kAuto('${id}');document.querySelectorAll('.kqd-c button').forEach(b=>b.classList.remove('on'));this.classList.add('on')" class="${x.date===v?'on':''}">${l}</button>`).join('')}<input id="kM" class="k-tm" type="time" value="${x.tm||''}" onchange="APP.kAuto('${id}')" aria-label="Время"><span class="k-dash">–</span><input id="kM2" class="k-tm" type="time" value="${x.tm2||''}" onchange="APP.kAuto('${id}')" aria-label="Время окончания"></div><div class="f" style="margin:8px 0 0"><input id="kD" type="date" value="${x.date}" onchange="APP.kAuto('${id}')"></div></div>
-  <textarea id="kT" class="te-t" rows="1" placeholder="Что сделать" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" oninput="this.value=this.value.replace(/\\n/g,' ');this.style.height='auto';this.style.height=this.scrollHeight+'px';APP.kAuto('${id}')">${esc(x.title)}</textarea>
+taskEditR(id){const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;const sb=x.sub||[],td=today(),kw=this._kw||(x.span||'d'),sp=!!x.span;
+  const dn=sb.filter(z=>z.d).length;
+  const strip=[0,1,2,3,4,5,6].map(i=>{const d=add(td,i),q=pd(d);return `<button class="kw-dc ${!sp&&x.date===d?'on':''} ${i===0?'td':''}" onclick="APP.kWhen('${id}','d','${d}')"><em>${WD[q.getDay()]}</em><b>${q.getDate()}</b></button>`}).join('');
+  const m0=this.monday(td),wk=[[m0,'Эта неделя'],[add(m0,7),'Следующая неделя'],[add(m0,14),'Через неделю']];
+  const mb=new Date(+td.slice(0,4),+td.slice(5,7)-1,1),mons=[0,1,2,3,4,5,6,7].map(i=>{const b=new Date(mb.getFullYear(),mb.getMonth()+i,1);return iso(b)});
+  const when=kw==='w'?`${wk.map(([ps,l])=>`<button class="kopt-r kw-r" onclick="APP.kWhen('${id}','w','${ps}')"><span class="kopt-l">${l}<small>${fd(ps)} – ${fd(add(ps,6))}</small></span>${x.span==='w'&&x.ps===ps?'<svg class="kw-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}<div class="kw-note">Без конкретного дня: задача ждёт в разделе «На эту неделю» во вкладке «Неделя»</div>`
+    :kw==='m'?`<div class="kw-mg">${mons.map(m=>`<button class="${x.span==='m'&&x.ps===m?'on':''}" onclick="APP.kWhen('${id}','m','${m}')">${['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'][pd(m).getMonth()]}${pd(m).getMonth()===0?'<small>'+pd(m).getFullYear()+'</small>':''}</button>`).join('')}</div><div class="kw-note">${x.span==='m'?MONF[pd(x.ps).getMonth()]+' '+x.ps.slice(0,4)+' · ':''}Задача видна в разделе «На этот месяц» во вкладке «Месяц»</div>`
+    :`<div class="kw-strip">${strip}</div>
+      <label class="kopt-r kw-dt"><span class="kopt-l">Время</span><em>${x.tm||'Без времени'}</em><input id="kM" type="time" value="${x.tm||''}" onchange="APP.kKeep('${id}');APP.taskEditR('${id}')" aria-label="Время"></label>
+      ${x.tm?`<label class="kopt-r kw-dt"><span class="kopt-l">Окончание</span><em>${x.tm2||'Не указано'}</em><input id="kM2" type="time" value="${x.tm2||''}" onchange="APP.kKeep('${id}');APP.taskEditR('${id}')" aria-label="Время окончания"></label>`:`<input id="kM2" type="hidden" value="">`}
+      <label class="kopt-r kw-dt"><span class="kopt-l">Дата</span><em>${sp?'Не выбрана':(x.date===td?'Сегодня':x.date===add(td,1)?'Завтра':WD[pd(x.date).getDay()]+', '+fd(x.date))}</em><svg class="kopt-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><input type="date" value="${sp?td:x.date}" onchange="if(this.value)APP.kWhen('${id}','d',this.value)"></label>`;
+  this.open(`<div class="te-h"><button class="xcl" onclick="APP.kKeep('${id}');APP.close();APP.render()" aria-label="Закрыть">${I.x}</button><span class="sp"></span><button class="te-ok" onclick="APP.kKeep('${id}');APP.close();APP.render()">Готово</button></div>
+  <input id="kD" type="hidden" value="${x.date}">${kw!=='d'?`<input id="kM" type="hidden" value="${x.tm||''}"><input id="kM2" type="hidden" value="${x.tm2||''}">`:''}
+  <div class="te-tl"><button class="te-ck kp${x.pr||0} ${x.done?'on':''}" onclick="APP.kKeep('${id}');APP.taskToggle('${id}');APP.close()" aria-label="Отметить">${x.done?I.ok:''}</button><textarea id="kT" class="te-t" rows="1" placeholder="Что сделать" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" oninput="this.value=this.value.replace(/\\n/g,' ');this.style.height='auto';this.style.height=this.scrollHeight+'px';APP.kAuto('${id}')">${esc(x.title)}</textarea></div>
   <textarea id="kN" class="te-n" placeholder="Описание" oninput="APP.kAuto('${id}')">${esc(x.note||'')}</textarea>
-  <div class="te-cl">${sb.map(z=>`<div class="te-r ${z.d?'on':''}" data-sid="${z.id}">${this.kSubRow(id,z)}</div>`).join('')}
-   <div class="te-r te-new"><span class="te-c"></span><input id="kSn" placeholder="Новая подзадача: Enter добавляет" autocomplete="off" enterkeyhint="next" onkeydown="if(event.key==='Enter'){event.preventDefault();APP.kSubAdd('${id}',this.value)}" onpaste="APP.subPaste(event,'k','${id}')"></div></div>
-  <div class="kopt">${this.kOptRow(id,x,'rep')}</div>
-  <div class="k-more" ${more?'':'hidden'}>
-   <div class="kopt">${this.kOptRow(id,x,'area')}</div>
-   <div class="f"><label class="lbl">Теги</label><input id="kG" value="${esc((x.tags||[]).map(g=>'#'+g).join(' '))}" placeholder="#работа #звонки" oninput="APP.kAuto('${id}')"></div>
-   <button class="btn del w" onclick="APP.kDelU('${id}')">Удалить задачу</button>
-  </div>`);setTimeout(()=>document.querySelectorAll('.te-r textarea,#kT').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'}),40)},
+  <div class="te-lb">Когда</div>
+  <div class="kopt kw"><div class="kw-seg">${[['d','День'],['w','Неделя'],['m','Месяц']].map(([k,l])=>`<button class="${kw===k?'on':''}" onclick="APP.kWhenMode('${id}','${k}')">${l}</button>`).join('')}</div>${when}</div>
+  <div class="te-lb">Подзадачи${sb.length?` · ${dn} из ${sb.length}`:''}</div>
+  <div class="kopt te-cl">${sb.map(z=>`<div class="te-r ${z.d?'on':''}" data-sid="${z.id}">${this.kSubRow(id,z)}</div>`).join('')}
+   <div class="te-r te-new"><span class="te-c"></span><input id="kSn" placeholder="Добавить подзадачу" autocomplete="off" enterkeyhint="next" onkeydown="if(event.key==='Enter'){event.preventDefault();APP.kSubAdd('${id}',this.value)}" onpaste="APP.subPaste(event,'k','${id}')"></div></div>
+  <div class="te-lb">Детали</div>
+  <div class="kopt">${this.kOptRow(id,x,'pr')}${sp?'':this.kOptRow(id,x,'rep')}${this.S.goals.length?this.kOptRow(id,x,'goal'):''}${this.kOptRow(id,x,'area')}
+   <label class="kopt-r kw-tg"><span class="kopt-l">Теги</span><input id="kG" value="${esc((x.tags||[]).map(g=>'#'+g).join(' '))}" placeholder="#работа" oninput="APP.kAuto('${id}')"></label></div>
+  <button class="te-del" onclick="APP.kDelU('${id}')">Удалить задачу</button>`);setTimeout(()=>document.querySelectorAll('.te-r textarea,#kT').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'}),40)},
+kWhenMode(id,k){this.kKeep(id);const x=(this.S.tasks||[]).find(t=>t.id===id);if(!x)return;this._kw=k;const td=today();
+  if(k==='d'&&x.span)return this.kWhen(id,'d',td);if(k==='w'&&x.span!=='w')return this.kWhen(id,'w',this.monday(td));if(k==='m'&&x.span!=='m')return this.kWhen(id,'m',td.slice(0,7)+'-01');this.taskEditR(id)},
+kWhen(id,k,v){const x=this.kKeep(id);if(!x)return;this._kw=k;
+  if(k==='d'){this.kMv(x,v);x.date=v;delete x.span;delete x.ps;delete x.due}
+  else if(k==='w'){x.span='w';x.ps=this.monday(v);x.due=add(x.ps,6);x.date=SPAN_D;x.tm='';x.tm2='';delete x.rep}
+  else{const y=+v.slice(0,4),m=+v.slice(5,7);x.span='m';x.ps=v.slice(0,7)+'-01';x.due=iso(new Date(y,m,0));x.date=SPAN_D;x.tm='';x.tm2='';delete x.rep}
+  x.t=Date.now();this.save();this.taskEditR(id)},
+spanL(x,short){if(!x||!x.span)return '';if(x.span==='w')return (short?'до ':'Неделя · ')+(short?WD[pd(x.due).getDay()]+', '+fd(x.due):fd(x.ps)+' – '+fd(x.due));return short?'до '+fd(x.due):MONF[pd(x.ps).getMonth()]+' '+x.ps.slice(0,4)},
+spanList(k,ps){return (this.S.tasks||[]).filter(x=>!x.drop&&x.span===k&&x.ps===ps&&!(this.S.del||[]).includes(x.id)).sort((a,b)=>(!!a.done-!!b.done)||(b.pr||0)-(a.pr||0)||(a.t||0)-(b.t||0))},
+spanBlock(k,ps){const L=this.spanList(k,ps),td=today(),cur=k==='w'?ps===this.monday(td):ps===td.slice(0,7)+'-01';
+  const ttl=k==='w'?(cur?'На эту неделю':'На неделю'):(cur?'На этот месяц':'На месяц'),op=L.filter(x=>!x.done).length;
+  if(!L.length)return `<button class="spn-0" onclick="APP.spanNew('${k}','${ps}')">${MI.plus}<span>${k==='w'?'Задача на неделю без дня':'Задача на месяц без дня'}</span></button>`;
+  return `<div class="spn"><div class="spn-h"><b>${ttl}</b><span>без дня · ${op}</span><span class="sp"></span><button class="spn-a" onclick="APP.spanNew('${k}','${ps}')" aria-label="Добавить">${MI.plus}</button></div>${L.map(x=>this.spanRow(x)).join('')}</div>`},
+spanRow(x){const sb=x.sub||[],dn=sb.filter(z=>z.d).length,op=!!(this._sx||{})[x.id];
+  return `<div class="spn-c ${x.done?'dn':''}" data-tid="${x.id}"><div class="spn-r"><button class="wag-k kp${x.pr||0} ${x.done?'on':''}" onclick="APP.taskToggle('${x.id}')" aria-label="Отметить">${x.done?I.ok:''}</button><button class="spn-t" onclick="APP.taskEdit('${x.id}')"><b data-nt>${esc(x.title)}</b>${sb.length?`<em>${dn} из ${sb.length} подзадач</em>`:''}</button>${sb.length?`<button class="spn-x ${op?'op':''}" onclick="APP._sx=APP._sx||{};APP._sx['${x.id}']=!APP._sx['${x.id}'];APP.render()" aria-label="Подзадачи">${MI.chev}</button>`:`<span class="spn-d">${this.spanL(x,1)}</span>`}</div>
+   ${op?`<div class="spn-s">${sb.map(z=>`<button class="ksb-r ${z.d?'on':''}" onclick="APP.kSubT('${x.id}','${z.id}')"><i></i><span>${esc(z.t)}</span></button>`).join('')}</div>`:''}</div>`},
+spanNew(k,ps){this.ask(k==='w'?'Задача на неделю':'Задача на месяц','',v=>{v=(v||'').trim();if(!v)return;const y=+ps.slice(0,4),m=+ps.slice(5,7),o={id:'k'+uid(),title:v.slice(0,200),date:SPAN_D,span:k,ps,due:k==='w'?add(ps,6):iso(new Date(y,m,0)),done:'',t:Date.now()};this.S.tasks=this.S.tasks||[];this.S.tasks.push(o);this.track('task_add',null,'day');this.save();this.render();this.buzz(8)})},
 plBulk(){const td=today();let n=0;(this.S.tasks||[]).forEach(x=>{if(!x.done&&x.date<td){this.kMv(x,td);x.date=td;x.t=Date.now();n++}});this.save();this.render();this.toast(`На сегодня: ${n} ${this.pl(n,'задача','задачи','задач')}`)},
-plRow(x,showDate){const td=today(),over=!x.done&&x.date<td,pr=x.pr||0;
-  const when=showDate?(x.date===td?'Сегодня':x.date===add(td,1)?'Завтра':x.date===add(td,-1)?'Вчера':WD[pd(x.date).getDay()]+', '+fd(x.date)):'';
+plRow(x,showDate){const td=today(),over=!x.done&&(x.span?x.due<td:x.date<td),pr=x.pr||0;
+  const when=x.span?this.spanL(x,1):showDate?(x.date===td?'Сегодня':x.date===add(td,1)?'Завтра':x.date===add(td,-1)?'Вчера':WD[pd(x.date).getDay()]+', '+fd(x.date)):'';
   const row=`<div class="plr ${x.done?'done':''}" data-sw="k:${x.id}"><button class="chk ${x.done?'on':''} kp${pr}" onclick="APP.taskToggle('${x.id}')">${x.done?I.ok:''}</button><div class="plr-c"><button class="plr-t" onclick="APP.kMenu('${x.id}')"><b>${esc(x.title)}</b>${this.kMeta(x)}</button>${this.ksbH(x)}</div><span class="plr-d ${over?'over':''}">${[APP.tmR(x),when].filter(Boolean).join(' · ')}</span>${x.done?'':this.GRIP}</div>`;return row},
 plAdd(){const s=this._plv==='matrix';return `<form class="pl-add" onsubmit="event.preventDefault();APP.taskAdd(this.q.value,today());this.q.value=''"><span>${I.plus}</span><input name="q" placeholder="${s?'Задача… !1 — срочно и важно':'Задача… завтра в 15:00 !1 #работа'}" autocomplete="off"></form>`},
 vPlanList(){const td=today(),T=(this.S.tasks||[]).filter(x=>!x.drop&&!(this.S.del||[]).includes(x.id)),open=T.filter(x=>!x.done);
-  const srt=(a,b)=>a.date.localeCompare(b.date)||((a.so==null?1e9:a.so)-(b.so==null?1e9:b.so))||(b.pr||0)-(a.pr||0)||(a.tm||'99').localeCompare(b.tm||'99');
-  const G=[['over','С прошлых дней',x=>x.date<td],['td','Сегодня',x=>x.date===td],['tm','Завтра',x=>x.date===add(td,1)],['wk','Следующие 7 дней',x=>x.date>add(td,1)&&x.date<=add(td,7)],['lt','Позже',x=>x.date>add(td,7)]];
+  const ed=x=>x.span?x.due:x.date,srt=(a,b)=>ed(a).localeCompare(ed(b))||((a.so==null?1e9:a.so)-(b.so==null?1e9:b.so))||(b.pr||0)-(a.pr||0)||(a.tm||'99').localeCompare(b.tm||'99');
+  const G=[['over','С прошлых дней',x=>ed(x)<td],['td','Сегодня',x=>ed(x)===td],['tm','Завтра',x=>ed(x)===add(td,1)],['wk','Следующие 7 дней',x=>ed(x)>add(td,1)&&ed(x)<=add(td,7)],['lt','Позже',x=>ed(x)>add(td,7)]];
   let h=this.plAdd();
   if(!open.length)h+=`<div class="vb-empty"><b>Все задачи закрыты</b><p>Добавь задачу строкой выше. Можно сразу с датой, временем, приоритетом и тегом: «отчёт в пятницу в 11:00 !1 #работа».</p></div>`;
   G.forEach(([k,l,f])=>{const L=open.filter(f).sort(srt);if(!L.length)return;const col=this._plc&&this._plc[k];
@@ -6907,7 +7003,7 @@ editFocus(w){const ws=this.S.weeks[w]||{};
   <button class="btn pr w" onclick="APP.setW(${w},'focus',$('qF').value.trim());APP.setW(${w},'plan',$('qP').value);APP.close();APP.render()">Сохранить</button>`);setTimeout(()=>$('qF')&&$('qF').focus(),50)},
 
 /* ---------- задачи дня (разовые дела) ---------- */
-tasksFor(d){const td=today();return (this.S.tasks||[]).filter(x=>!x.drop).filter(x=>x.date===d||(!x.done&&x.date<d&&d===td)).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||((a.so==null?1e9:a.so)-(b.so==null?1e9:b.so))||(b.pr||0)-(a.pr||0)||((a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:0)||(a.t||0)-(b.t||0))},
+tasksFor(d){const td=today();return (this.S.tasks||[]).filter(x=>!x.drop).filter(x=>x.date===d||(!x.done&&x.date<d&&d===td)||(x.span&&!x.done&&x.due<td&&d===td)).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||((a.so==null?1e9:a.so)-(b.so==null?1e9:b.so))||(b.pr||0)-(a.pr||0)||((a.tm||'99')<(b.tm||'99')?-1:(a.tm||'99')>(b.tm||'99')?1:0)||(a.t||0)-(b.t||0))},
 tasksBlock(tk){const d=this.day;
   let h=`<div class="todh"><span class="lbl">Задачи</span><span class="ln"></span></div><div class="tgrid">`;
   tk.forEach(x=>{const over=x.date<d;h+=`<div class="tk ${x.done?'done':''} ${this._pop===x.id?'pop':''}" data-lp="k:${x.id}" data-sw="k:${x.id}"><button class="chk ${x.done?'on':''} kp${x.pr||0}" onclick="APP.taskToggle('${x.id}')">${x.done?I.ok:''}</button><div class="t" onclick="APP.kMenu('${x.id}')">${this.nmE('k',x,1)}${over?`<div class="meta">перенесено с ${fd(x.date)}</div>`:''}</div></div>`});
@@ -7086,7 +7182,7 @@ initTaskDrag(){if(this._tdi)return;this._tdi=1;
 ddApply(id,d){const S=this.S,T=S.tasks||[],x=T.find(t=>t.id===id);if(!x)return;const td=today();let msg='';
   if(d.pr!=null&&d.pr!==(x.pr||0))x.pr=d.pr;
   const nd=d.date&&d.date!==x.date?d.date:null;
-  if(nd){this.kMv(x,nd);x.date=nd;msg=nd===add(td,1)?'Перенесено на завтра':nd===td?'Перенесено на сегодня':'Перенесено на '+fd(nd)}
+  if(nd){this.kMv(x,nd);x.date=nd;if(x.span){delete x.span;delete x.ps;delete x.due}msg=nd===add(td,1)?'Перенесено на завтра':nd===td?'Перенесено на сегодня':'Перенесено на '+fd(nd)}
   if(d.chip){if(nd){const ex=T.filter(t=>t.id!==id&&t.date===nd&&!t.drop&&t.so!=null);if(ex.length)x.so=Math.max(...ex.map(t=>t.so))+1;else delete x.so}}
   else{const ids=d.cards.slice(),bi=d.before?ids.indexOf(d.before):-1;ids.splice(bi<0?ids.length:bi,0,id);
     const m=new Map(T.map(t=>[t.id,t]));ids.forEach((i,k)=>{const t=m.get(i);if(t)t.so=k+1})}
