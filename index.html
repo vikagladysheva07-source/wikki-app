@@ -4387,6 +4387,20 @@ html body .nav .in.nv5 button{border-radius:22px!important;position:relative}
 html body .nav .in.nv5 button.on{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;box-shadow:inset 0 0 0 1px rgba(160,123,255,.38),0 0 18px rgba(124,77,235,.22)!important}
 html body .nav .in.nv5 button.on::after{display:none}
 html body .qbar{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+/* iPad: вёрстка без растяжений и пустот (03.12) */
+@media(min-width:700px) and (max-width:1023px){
+html body .nav .in.nv5{max-width:600px!important;margin:0 auto calc(10px + env(safe-area-inset-bottom))!important}
+html body .qbar{width:min(440px,calc(100vw - 48px))!important;bottom:calc(88px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:1024px){
+html body .hd-cols{align-items:stretch}
+html body .hd-cl>:last-child,html body .hd-cr>:last-child{flex:1 1 auto}
+html body .hd-cr .hd-h{flex-wrap:wrap;row-gap:6px}
+html body .hd-cr .rg-b{white-space:nowrap}
+}
+@media(min-width:1024px) and (hover:none),(min-width:1024px) and (pointer:coarse){
+html body .qbar{bottom:calc(24px + env(safe-area-inset-bottom))!important}
+}
 html body.wlw .wlx-a .wlx-tag span{font-size:17px!important;font-weight:400!important;letter-spacing:.36em!important;margin-right:-.36em;color:#C9C5D3!important;line-height:1.2!important}
 @media (max-height:720px){html body.wlw .wlx-a .wlx-rule{margin:22px auto 16px!important}html body.wlw .wlx-a .wlx-tag span{font-size:16px!important}}
 html body.wlw .wlx-a .wlx-tag span,html body.wlw .wlx-a .wlx-tag em{color:rgba(255,255,255,.74)!important;font-weight:300!important}
