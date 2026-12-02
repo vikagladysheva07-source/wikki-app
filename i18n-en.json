@@ -3503,5 +3503,18 @@
  "Яркость": "Brightness",
  "темнее": "darker",
  "светлее": "lighter",
- "Как светло выглядит фон и карточки": "How light the background and cards look"
+ "Как светло выглядит фон и карточки": "How light the background and cards look",
+ "{#} из {#} подзадач": "{#} of {#} subtasks",
+ "{#} из {#} подзадачи": "{#} of {#} subtasks",
+ "График появится после двух дней с отметками.": "The chart appears after two days with check-ins.",
+ "Сделать главным делом": "Make it a main task",
+ "Убрать из главных дел": "Remove from main tasks",
+ "Перетащить": "Drag",
+ "Задача на эту неделю": "Task for this week",
+ "Задача на этот месяц": "Task for this month",
+ "без дня": "no set day",
+ "Без конкретного дня: задача ждёт в разделе «На эту неделю» во вкладке «Неделя»": "No set day: the task waits under “This week” on the Week tab",
+ "Задача видна в разделе «На этот месяц» во вкладке «Месяц»": "The task shows under “This month” on the Month tab",
+ "задача закрыта за месяц": "task done this month",
+ "задачи закрыты за месяц": "tasks done this month"
 }
