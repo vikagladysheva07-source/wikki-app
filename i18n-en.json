@@ -3580,5 +3580,14 @@
  "Задача с этой подзадачей переедет на": "The task with this subtask moves to",
  "Подзадача станет задачей на": "The subtask becomes a task for",
  "Подзадача перенесена вместе с задачей: сегодня": "Subtask moved with its task: today",
- "Подзадача перенесена вместе с задачей: завтра": "Subtask moved with its task: tomorrow"
+ "Подзадача перенесена вместе с задачей: завтра": "Subtask moved with its task: tomorrow",
+ "Свои цели": "Your goals",
+ "Добавить цель": "Add a goal",
+ "Добавить действие": "Add an action",
+ "Одно действие на строку. Можно вставить список целиком": "One action per line. You can paste a whole list",
+ "Результат и действия добавишь на следующем шаге": "You will add the result and actions in the next step",
+ "Три цели: больше в одну программу не берём": "Three goals is the limit for one program",
+ "Не брать": "Skip",
+ "Взять": "Keep",
+ "раза в неделю": "times a week"
 }
