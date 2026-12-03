@@ -9126,7 +9126,7 @@ vMe(){
     row(ic('pen','#C4A4FF'),'Имя',esc(S.profile.name||'—'),"APP.ask('Имя',APP.S.profile.name,v=>{APP.S.profile.name=v.trim();APP.save();APP.render()})"),
     row(ic('chat','#7B4FE2'),'Почта',esc(this.user?this.user.email:'—')),
     row(ic('target','#7C5CE6'),'Сменить пароль','',"APP.pwReset()",'Пришлём ссылку на почту')])+`<div class="cloud sc-cl ${this.cloud==='on'?'on':this.cloud==='err'?'err':''}"><i></i>${this.cloud==='on'?'Данные в облаке'+(this._last?' · '+new Date(this._last).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}):''):this.cloud==='err'?'Нет связи, сохранено на устройстве':'Синхронизация…'}</div>`;
-  pages.premium=()=>this.paid()?`<div class="card pw-on"><span>${SI.crown}</span><b>Полный доступ активен</b><em>${(this._acc||{}).until?'До '+fd(this._acc.until):'Навсегда'}${(this._acc||{}).source==='founder'?' · основатель':''}</em></div>${(this._acc||{}).until?this.payBody('full'):''}`:this.payBody('full');
+  pages.premium=()=>this.paid()?`<div class="card pw-on"><span>${SI.crown}</span><b>Полный доступ активен</b><em>${(this._acc||{}).until?'До '+fd(this._acc.until):'Навсегда'}${(this._acc||{}).source==='founder'?' · основатель':''}</em></div>${(this._acc||{}).until?this.payBody('full'):`<button class="btn gh w" style="margin-top:12px" onclick="APP.paySheet('full')">Как видят без доступа</button><button class="btn gh w" style="margin-top:8px" onclick="APP.payCheck()">Страница оформления</button>`}`:this.payBody('full');
   pages.program=()=>sec('Программа',[
     row(ic('target','#7C5CE6'),'Программа',P?esc(P.name):'не выбрана',"APP.openSub('programs')",P?({score:'планка 85%',strict:'строгий режим',count:'копилка дней'}[this.mode]):''),
     row(ic('sun','#9B6FE8'),'Дата старта',fd(S.sprint.start),"APP.ask('Дата старта',APP.S.sprint.start,v=>{if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){APP.S.sprint.start=v;APP.save();APP.render()}},'date')"),
@@ -9408,7 +9408,8 @@ PAY_URL:'https://wikkiocean.payform.ru',REVIEWS:[],
 fdLoad(){if(this._fdT&&Date.now()-this._fdT<60000)return;this._fdT=Date.now();try{this.sb.rpc('tw_founding_left').then(r=>{if(!r.error&&typeof r.data==='number'){const ch=this._fd!==r.data;this._fd=r.data;if(ch&&document.querySelector('.pw3'))this.render()}})}catch(e){}},
 revLoad(){if(this._rvL)return;this._rvL=1;fetch('reviews.json?v='+Date.now()).then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){this.REVIEWS=a;if(this.sub||this.tab)this.render()}}).catch(()=>{})},
 revBlock(max){const R=(this.REVIEWS||[]).slice(0,max||3);if(!R.length)return '';const en=this.lang()==='en';return `<div class="rv" data-nt><div class="rv-lb">${en?'From the first members':'Что говорят первые пользователи'}</div>${R.map(r=>`<div class="rv-m"><img class="rv-a" src="${esc(r.p||'')}" alt="" loading="lazy"><div class="rv-b"><div class="rv-h"><b>${esc(r.n||'')}</b>${r.r||r.re?`<span>${esc(en&&r.re?r.re:r.r||'')}</span>`:''}</div><p>${esc(en&&r.te?r.te:r.t||'')}</p></div></div>`).join('')}</div>`},GOOGLE_ON:false,PAY_RUB:3777,
-buy(){this.track('buy_click',null,'day');if(this.PAY_URL){if(!this.user)return this.authScreen('up','Войди или создай аккаунт, чтобы открыть полный доступ');return this.payCheck()}this.open(`<div class="row"><div class="h2 sp" style="font-size:17px">Оплата скоро откроется</div><button class="xcl" onclick="APP.close()" aria-label="Закрыть">${I.x}</button></div>
+async userNow(){if(this.user||!this.sb)return this.user;try{const{data}=await this.sb.auth.getSession();if(data&&data.session&&data.session.user){this.user=data.session.user;this.loadAcc()}}catch(e){}return this.user},
+async buy(){this.track('buy_click',null,'day');if(this.PAY_URL){if(!(await this.userNow()))return this.authScreen('up','Войди или создай аккаунт, чтобы открыть полный доступ');return this.payCheck()}this.open(`<div class="row"><div class="h2 sp" style="font-size:17px">Оплата скоро откроется</div><button class="xcl" onclick="APP.close()" aria-label="Закрыть">${I.x}</button></div>
   <div class="small mut" style="margin:6px 0 16px;line-height:1.55">Оплата картой скоро заработает. Напиши в поддержку, и доступ откроется по цене запуска сразу после запуска оплаты.</div>
   <button class="btn pr w" onclick="APP.close();APP.feedbackSheet('support')">Написать в поддержку</button>
   <button class="btn gh w" style="margin-top:8px" onclick="APP.codeAsk()">У меня есть код</button>`)},
@@ -9423,7 +9424,7 @@ payCheck(){const u=this.user||{},pr=this.price(),en=this.lang()==='en';let ph=''
   <div class="vlpay-err" id="pcErr"></div>
   <button class="vlpay-go" onclick="APP.payGo()">Оплатить ${pr.v}</button>
   <div class="vlpay-ft">${lock}<span>Оплата на защищённой странице Продамуса. Возврат в течение 14 дней</span></div></div>`)},
-payGo(){if(!this.user)return this.authScreen('up','Войди или создай аккаунт, чтобы открыть полный доступ');
+async payGo(){if(!(await this.userNow()))return this.authScreen('up','Войди или создай аккаунт, чтобы открыть полный доступ');if(this.paid()){this.close();return this.toast('Это просмотр: полный доступ у тебя уже открыт')}
   const u=this.user,em=(($('pcE')||{}).value||u.email||'').trim(),ph=String(($('pcP')||{}).value||'').replace(/\D/g,'').replace(/^8(\d{10})$/,'7$1');
   if($('pcE')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){const e=$('pcErr');if(e)e.textContent='Проверь почту: на неё придёт чек';$('pcE').focus();return}
   try{if(ph)localStorage.setItem('tw-pph',ph)}catch(e){}
@@ -9433,7 +9434,7 @@ payGo(){if(!this.user)return this.authScreen('up','Войди или созда�
   const w=window.open(url,'_blank');if(!w)location.href=url;this.payWatch()},
 payWatch(){let t0=0;try{t0=+localStorage.getItem('tw-paywait')||0}catch(e){}if(!t0||Date.now()-t0>3600e3||this._pw)return;let n=0;
   this._pw=setInterval(async()=>{n++;if(this.user)await this.loadAcc();if(this.paid()){clearInterval(this._pw);this._pw=0;try{localStorage.removeItem('tw-paywait')}catch(e){}this.track('purchase_ok',null,'ever');this.sub=null;this.render();this.toast('Полный доступ открыт навсегда');this.buzz&&this.buzz(14)}else if(n>60){clearInterval(this._pw);this._pw=0}},4000)},
-codeAsk(){if(!this.user)return this.authScreen('up','Войди или создай аккаунт, чтобы активировать код');
+async codeAsk(){if(!(await this.userNow()))return this.authScreen('up','Войди или создай аккаунт, чтобы активировать код');
   this.ask('Код доступа','',v=>this.redeem(v))},
 async redeem(c){c=(c||'').trim();if(!c)return;try{const{data,error}=await this.sb.rpc('tw_redeem',{c});if(error)throw error;if(!data.ok)return this.toast(data.err||'Код не подошёл');
   this.track('redeem',{code:c.toUpperCase()},'ever');await this.loadAcc();this.close();this.sub=null;this.render();this.toast(data.until?'Полный доступ открыт до '+fd(data.until):'Полный доступ открыт навсегда')}catch(e){this.toast('Ошибка: '+this.errText(e))}},
@@ -9500,7 +9501,7 @@ lang(){return ((this.S.pref||{}).lang)||'ru'},
 syncLang(){try{if(!this.user||!this.sb)return;const l=this.lang();if((this.user.user_metadata||{}).lang===l)return;this.sb.auth.updateUser({data:{lang:l}}).then(r=>{if(r&&r.data&&r.data.user)this.user=r.data.user}).catch(()=>{})}catch(e){}},
 tt(m){if(this.lang()!=='en'||!m||!/[А-ЯЁа-яё]/.test(m))return m;const e=document.createElement('div');e.textContent=m;this.tr(e);return e.textContent},
 async setLang(l,q){this.S.pref=this.S.pref||{};this.S.pref.lang=l;document.documentElement.lang=l;this.save();this.syncLang();if(l==='en')await this.loadDict();this.render();if(!q)this.toast(l==='en'?'Language: English':'Язык: русский')},
-async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=345');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
+async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=346');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
 /* перевод отрендеренного текста: ищем русские фрагменты и подставляем словарь */
 tr(root){if(this.lang()!=='en'||!root)return;if(!this._dict){document.body.classList.add('dw');if(!this._dwp){this._dwp=1;this.loadDict().then(()=>{document.body.classList.remove('dw');this.render()})}return}const D=this._dict;
   const look=k=>{if(!k)return null;if(D[k]!==undefined)return D[k];const m=k.match(/^(.*?)([.:,!?…»)]+)$/);if(m&&m[1]){const b=look(m[1]);if(b!=null)return b+m[2]}
