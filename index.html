@@ -4862,9 +4862,14 @@ body:has(.ob2) .toast{z-index:950}
 .ob2-all{border-color:rgba(255,255,255,.14);color:rgba(244,241,236,.7)}
 .ob2:not(.cardsv){background:linear-gradient(180deg,rgba(1,3,8,.74) 0%,rgba(1,3,8,.88) 35%,rgba(1,3,8,.98) 65%,#020306 100%),url(ocean-2.jpg) center top/cover no-repeat,#01040a}
 .ob2.cardsv,.ob2.cardsv .ob2-f{background:#030305}.ob2.cardsv:after,.ob2.cardsv:before{display:none}
+@media (min-height:681px) and (max-height:819px){.ob2-in{padding-top:calc(env(safe-area-inset-top) + 12px)}.ob2-tg{margin-top:12px}.ob2-t{margin-top:12px}.ob2-t .a{font-size:22px}.ob2-t .b{font-size:24px}.ob2-w{font-size:13.5px;margin-top:8px}
+.ob2-o{padding:11px 15px;margin-top:8px}.ob2-o img.fig{width:36px;height:36px}.ob2-p{padding:13px 15px;margin-top:9px}.ob2-p li{padding:7px 0}.ob2-h{min-height:108px}.ob2-g{margin-top:16px;gap:9px}.ob2-ip{margin-top:20px}.ob2-f{padding-top:10px}.ob2-b{height:52px}}
 @media (max-height:680px){.ob2-in{padding-top:calc(env(safe-area-inset-top) + 10px)}.ob2-tg{margin-top:10px}.ob2-t{margin-top:10px}.ob2-t .a{font-size:21px}.ob2-t .b{font-size:23px}.ob2-w{font-size:13px;margin-top:6px}
 .ob2-o{padding:10px 14px;margin-top:7px}.ob2-o img.fig{width:34px;height:34px}.ob2-o em{margin-top:1px}.ob2-p{padding:12px 14px;margin-top:8px}.ob2-p li{padding:6px 0}.ob2-h{min-height:100px}.ob2-g{margin-top:12px;gap:8px}.ob2-ip{margin-top:16px}.ob2-f{padding-top:8px}.ob2-b{height:50px}}
-@media (min-height:780px){.ob2-in{padding-top:calc(env(safe-area-inset-top) + 26px)}.ob2-tg{margin-top:18px}.ob2-t{margin-top:16px}.ob2-w{margin-top:12px}
+@media (max-height:660px){.ob2-in{padding-top:calc(env(safe-area-inset-top) + 6px)}.ob2-top{min-height:34px}.ob2-tg{margin-top:4px}.ob2-t{margin-top:6px}.ob2-t .a{font-size:19px}.ob2-t .b{font-size:21px}.ob2-w{font-size:12.5px;margin-top:4px;line-height:1.35}
+.ob2-o{padding:7px 12px;margin-top:6px}.ob2-o img.fig{width:30px;height:30px}.ob2-p{padding:10px 12px;margin-top:6px}.ob2-p li{padding:4px 0}.ob2-h{min-height:88px;padding:11px}.ob2-g{margin-top:10px;gap:7px}.ob2-ip{margin-top:10px}.ob2-f{padding-top:6px}.ob2-b{height:48px}}
+@media (max-height:600px){.ob2-tg{display:none}.ob2-t{margin-top:2px}}
+@media (min-height:820px){.ob2-in{padding-top:calc(env(safe-area-inset-top) + 26px)}.ob2-tg{margin-top:18px}.ob2-t{margin-top:16px}.ob2-w{margin-top:12px}
 .ob2-o{padding:17px 18px;margin-top:12px}.ob2-p{padding:16px 18px;margin-top:12px}.ob2-p li{padding:9px 0}.ob2-h{min-height:132px;padding:16px}.ob2-g{margin-top:24px;gap:12px}.ob2-ip{margin-top:26px}}
 @media (max-aspect-ratio:1/2){.ob2-trk img{object-fit:cover;object-position:50% 0}}
 </style>
@@ -9633,7 +9638,7 @@ lang(){return ((this.S.pref||{}).lang)||'ru'},
 syncLang(){try{if(!this.user||!this.sb)return;const l=this.lang();if((this.user.user_metadata||{}).lang===l)return;this.sb.auth.updateUser({data:{lang:l}}).then(r=>{if(r&&r.data&&r.data.user)this.user=r.data.user}).catch(()=>{})}catch(e){}},
 tt(m){if(this.lang()!=='en'||!m||!/[А-ЯЁа-яё]/.test(m))return m;const e=document.createElement('div');e.textContent=m;this.tr(e);return e.textContent},
 async setLang(l,q){this.S.pref=this.S.pref||{};this.S.pref.lang=l;document.documentElement.lang=l;this.save();this.syncLang();if(l==='en')await this.loadDict();this.render();if(!q)this.toast(l==='en'?'Language: English':'Язык: русский')},
-async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=348');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
+async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=349');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
 /* перевод отрендеренного текста: ищем русские фрагменты и подставляем словарь */
 tr(root){if(this.lang()!=='en'||!root)return;if(!this._dict){document.body.classList.add('dw');if(!this._dwp){this._dwp=1;this.loadDict().then(()=>{document.body.classList.remove('dw');this.render()})}return}const D=this._dict;
   const look=k=>{if(!k)return null;if(D[k]!==undefined)return D[k];const m=k.match(/^(.*?)([.:,!?…»)]+)$/);if(m&&m[1]){const b=look(m[1]);if(b!=null)return b+m[2]}
