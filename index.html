@@ -7409,7 +7409,7 @@ render(){{const o=$('dclOv');if(o&&o.classList.contains('on')&&o.querySelector('
   else if(this.sub==='wai')body=this.vWai();
   else if(this.sub==='deals')body=this.vDeals();
   else if(this.sub==='yg')body=this.vYg();
-  else if(['program','progress'].includes(this.normTab(this.tab))&&!this.paid()){this.tab=this.normTab(this.tab);body=this.vPaywall(this.tab)}
+  else if(this.normTab(this.tab)==='program'&&!this.paid()){this.tab=this.normTab(this.tab);body=this.vPaywall(this.tab)}
   else{this.tab=this.normTab(this.tab);body={profile:this.vProfile,home:this.vHome,plans:this.vPlans,more:this.vMore,program:this.vProgram,progress:this.vProgress,tracker:this.vTracker,journal:this.vJournal,me:this.vMe}[this.tab].call(this)}
   $('app').innerHTML=this.thx(this.top()+this.dash(body));if(this._ptc)this.ptAuto();this.tr($('app'));this.tagFx();this.popFx();this.fit($('app'));
   const simple=this.simple();
@@ -9014,6 +9014,7 @@ vProgram(){const pv=this._pgv==='week'?'week':'goals';
   return `${this.bkHd('Программа')}${this.S.goals.length?seg:''}__S1____S2__${body}`},
 vProgress(){const pv=['balance','year','goals'].includes(this._prv)?this._prv:'over';
   const seg=`<div class="pseg pseg3">${[['over','Обзор'],['goals','Цели'],['balance','Колесо'],['year','Год']].map(([k,l])=>`<button class="${pv===k?'on':''}" onclick="APP._prv='${k}';APP.render()">${l}</button>`).join('')}</div>`;
+  if(!this.paid()){const fr=pv==='over'?`<div class="pw-lk">${this.wai()}</div>`+this.vProgFree().replace('<div class="h1">Прогресс</div>',''):`<div class="pw-lk">${pv==='year'?this.pvYear():pv==='balance'?this.pvBalance():this.vYgList()}</div>`;return `<div class="h1">Прогресс</div>${seg}${fr}`}
   return `<div class="h1">Прогресс</div>${seg}__S1____S2__${pv==='year'?this.pvYear():pv==='balance'?this.pvBalance():pv==='over'?this.pvOver():this.vYgList()}`},
 /* ---------- цели года (02.12) ---------- */
 ygAll(){return (this.S.yg=this.S.yg||[])},
@@ -9854,7 +9855,7 @@ lang(){return ((this.S.pref||{}).lang)||'ru'},
 syncLang(){try{if(!this.user||!this.sb)return;const l=this.lang();if((this.user.user_metadata||{}).lang===l)return;this.sb.auth.updateUser({data:{lang:l}}).then(r=>{if(r&&r.data&&r.data.user)this.user=r.data.user}).catch(()=>{})}catch(e){}},
 tt(m){if(this.lang()!=='en'||!m||!/[А-ЯЁа-яё]/.test(m))return m;const e=document.createElement('div');e.textContent=m;this.tr(e);return e.textContent},
 async setLang(l,q){this.S.pref=this.S.pref||{};this.S.pref.lang=l;document.documentElement.lang=l;this.save();this.syncLang();if(l==='en')await this.loadDict();this.render();if(!q)this.toast(l==='en'?'Language: English':'Язык: русский')},
-async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=355');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
+async loadDict(){if(this._dict){document.body.classList.remove('dw');return}try{const r=await fetch('i18n-en.json?v=356');const d=await r.json();this._dict=Object.assign({},I18N_BASE,d)}catch(e){this._dict=Object.assign({},I18N_BASE)}document.body.classList.remove('dw')},
 /* перевод отрендеренного текста: ищем русские фрагменты и подставляем словарь */
 tr(root){if(this.lang()!=='en'||!root)return;if(!this._dict){document.body.classList.add('dw');if(!this._dwp){this._dwp=1;this.loadDict().then(()=>{document.body.classList.remove('dw');this.render()})}return}const D=this._dict;
   const look=k=>{if(!k)return null;if(D[k]!==undefined)return D[k];const m=k.match(/^(.*?)([.:,!?…»)]+)$/);if(m&&m[1]){const b=look(m[1]);if(b!=null)return b+m[2]}
@@ -10038,7 +10039,7 @@ merge(a,b){
 
 };
 (()=>{const _c=window.confirm.bind(window),_p=window.prompt.bind(window);window.confirm=m=>_c(APP.tt(m));window.prompt=(m,d)=>_p(APP.tt(m),d)})();
-APP.init();try{document.addEventListener('pointerdown',()=>{try{APP.sndPre()}catch(e){}},{once:true,capture:true})}catch(e){}
+APP.init();try{document.addEventListener('click',e=>{try{const t=e.target.closest&&e.target.closest('.pw-lk');if(t&&!APP.paid()){e.preventDefault();e.stopImmediatePropagation();APP.paySheet('progress')}}catch(x){}},true)}catch(e){}try{document.addEventListener('pointerdown',()=>{try{APP.sndPre()}catch(e){}},{once:true,capture:true})}catch(e){}
 /* «Назад» на Android: закрывает окно, потом возвращает на главную, выход только с главной (17.11) */
 APP.backStep=function(){try{
   const mo=document.getElementById('msgOv');if(mo){this.msgClose();return true}
